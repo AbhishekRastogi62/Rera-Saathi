@@ -15,6 +15,7 @@
  *    with `google_search` citations.
  */
 
+import { stripMarkdown } from '../../src/utils/plainText.ts';
 import { APP_CONFIG } from '../../src/config/appConfig.ts';
 import { getLanguageConfig } from '../../src/config/languages.ts';
 import type { AppLanguage, GroundedSource } from '../../src/types/rera.ts';
@@ -68,7 +69,7 @@ export async function answerSaathiTextQuestion(params: {
   });
 
   return {
-    reply: result.outputText,
+    reply: stripMarkdown(result.outputText),
     sources: result.sources,
   };
 }
