@@ -46,6 +46,37 @@ function requireGeminiApiKey(): string {
 }
 
 /**
+ * True when the server should call Gemini through Vertex AI (billed to the Google Cloud
+ * project, authenticated by the Cloud Run service account) instead of an API key.
+ */
+function isVertexEnabled(): boolean {
+  return process.env.GEMINI_USE_VERTEX === 'true';
+}
+
+/**
+ * Builds the client credentials: Vertex AI project and region, or the Gemini API key.
+ *
+ * @param location - Vertex AI region to use when Vertex AI is enabled.
+ */
+function getAuthOptions(location: string) {
+  if (!isVertexEnabled()) return { apiKey: requireGeminiApiKey() };
+  const project = process.env.GOOGLE_CLOUD_PROJECT;
+  if (!project) {
+    throw new Error('GOOGLE_CLOUD_PROJECT is required when GEMINI_USE_VERTEX=true.');
+  }
+  return { vertexai: true, project, location };
+}
+
+/**
+ * Returns the Live voice model available on the active Gemini backend.
+ */
+export function getLiveVoiceModel(): string {
+  return isVertexEnabled()
+    ? APP_CONFIG.ai.models.liveVoiceVertex
+    : APP_CONFIG.ai.models.liveVoice;
+}
+
+/**
  * Returns the shared module-scope GoogleGenAI client for Interactions API calls.
  *
  * @returns Configured GoogleGenAI instance.
@@ -54,7 +85,7 @@ export function getGeminiClient(): GoogleGenAI {
   logFunctionCall('getGeminiClient', { cached: Boolean(cachedAi) });
   if (!cachedAi) {
     cachedAi = new GoogleGenAI({
-      apiKey: requireGeminiApiKey(),
+      ...getAuthOptions(APP_CONFIG.ai.vertex.location),
       httpOptions: {
         headers: {
           'User-Agent': APP_CONFIG.ai.userAgent,
@@ -74,8 +105,8 @@ export function getGeminiLiveClient(): GoogleGenAI {
   logFunctionCall('getGeminiLiveClient', { cached: Boolean(cachedLiveAi) });
   if (!cachedLiveAi) {
     cachedLiveAi = new GoogleGenAI({
-      apiKey: requireGeminiApiKey(),
-      apiVersion: APP_CONFIG.ai.live.apiVersion,
+      ...getAuthOptions(APP_CONFIG.ai.vertex.liveLocation),
+      ...(isVertexEnabled() ? {} : { apiVersion: APP_CONFIG.ai.live.apiVersion }),
       httpOptions: {
         headers: {
           'User-Agent': APP_CONFIG.ai.userAgent,

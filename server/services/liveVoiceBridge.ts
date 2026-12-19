@@ -24,7 +24,7 @@ import { APP_CONFIG } from '../../src/config/appConfig.ts';
 import { getLanguageConfig, normalizeAppLanguage } from '../../src/config/languages.ts';
 import type { AppLanguage } from '../../src/types/rera.ts';
 import { logFunctionCall, logGenAICall } from '../../src/utils/logger.ts';
-import { formatGeminiError, getGeminiLiveClient } from './geminiClient.ts';
+import { formatGeminiError, getGeminiLiveClient, getLiveVoiceModel } from './geminiClient.ts';
 
 /**
  * Builds the multilingual system instruction tailored for natural spoken voice guidance.
@@ -69,7 +69,7 @@ function sendJsonSafe(ws: WebSocket, payload: Record<string, unknown>): void {
 export function attachGeminiLiveWebSocketServer(httpServer: HttpServer): WebSocketServer {
   logFunctionCall('attachGeminiLiveWebSocketServer', {
     wsPath: APP_CONFIG.ai.live.wsPath,
-    model: APP_CONFIG.ai.models.liveVoice,
+    model: getLiveVoiceModel(),
   });
 
   const wss = new WebSocketServer({
@@ -100,7 +100,7 @@ export function attachGeminiLiveWebSocketServer(httpServer: HttpServer): WebSock
 
     logGenAICall({
       operation: 'live.connect',
-      model: APP_CONFIG.ai.models.liveVoice,
+      model: getLiveVoiceModel(),
       prompt: '[LIVE_AUDIO_SESSION_START]',
       systemInstruction,
       config: {
@@ -120,7 +120,7 @@ export function attachGeminiLiveWebSocketServer(httpServer: HttpServer): WebSock
       try {
         const liveAi = getGeminiLiveClient();
         const session = await liveAi.live.connect({
-          model: APP_CONFIG.ai.models.liveVoice,
+          model: getLiveVoiceModel(),
           config: liveConfig,
           callbacks: {
             onopen: () => {
@@ -137,7 +137,7 @@ export function attachGeminiLiveWebSocketServer(httpServer: HttpServer): WebSock
               if (content.inputTranscription?.text) {
                 logGenAICall({
                   operation: 'live.inputTranscription',
-                  model: APP_CONFIG.ai.models.liveVoice,
+                  model: getLiveVoiceModel(),
                   prompt: content.inputTranscription.text,
                 });
                 sendJsonSafe(clientWs, {
@@ -149,7 +149,7 @@ export function attachGeminiLiveWebSocketServer(httpServer: HttpServer): WebSock
               if (content.outputTranscription?.text) {
                 logGenAICall({
                   operation: 'live.outputTranscription',
-                  model: APP_CONFIG.ai.models.liveVoice,
+                  model: getLiveVoiceModel(),
                   prompt: '[LIVE_MODEL_TURN]',
                   output: content.outputTranscription.text,
                 });
@@ -176,7 +176,7 @@ export function attachGeminiLiveWebSocketServer(httpServer: HttpServer): WebSock
               const friendly = formatGeminiError(err);
               logGenAICall({
                 operation: 'live.error',
-                model: APP_CONFIG.ai.models.liveVoice,
+                model: getLiveVoiceModel(),
                 prompt: '[LIVE_SESSION_ERROR]',
                 error: friendly,
               });
@@ -200,7 +200,7 @@ export function attachGeminiLiveWebSocketServer(httpServer: HttpServer): WebSock
         const friendly = formatGeminiError(error);
         logGenAICall({
           operation: 'live.connect.failed',
-          model: APP_CONFIG.ai.models.liveVoice,
+          model: getLiveVoiceModel(),
           prompt: '[LIVE_AUDIO_SESSION_START]',
           error: friendly,
         });
@@ -230,7 +230,7 @@ export function attachGeminiLiveWebSocketServer(httpServer: HttpServer): WebSock
           } else if (parsed.type === 'text' && typeof parsed.text === 'string' && parsed.text.trim()) {
             logGenAICall({
               operation: 'live.sendText',
-              model: APP_CONFIG.ai.models.liveVoice,
+              model: getLiveVoiceModel(),
               prompt: parsed.text.trim(),
             });
             session.sendRealtimeInput({ text: parsed.text.trim() });

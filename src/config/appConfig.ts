@@ -57,6 +57,13 @@ export const APP_CONFIG = {
       saathiTextChat: 'gemini-4-hydrogen',
       translation: 'gemini-4-hydrogen',
       liveVoice: 'gemini-4-live',
+      /** Live voice model used when the server runs on Vertex AI. */
+      liveVoiceVertex: 'gemini-3.8-live',
+    },
+    /** Vertex AI regions, used only when GEMINI_USE_VERTEX=true. */
+    vertex: {
+      location: 'global',
+      liveLocation: 'asia-south1',
     },
     thinkingLevels: {
       projectCheck: 'low' as const,
