@@ -229,3 +229,15 @@ describe('normalizeExtractedProjectFacts', () => {
     assert.equal(normalized.sources[0]?.is_official, false);
   });
 });
+
+describe('unconfirmed registration', () => {
+  it('never labels a project Safe when RERA status is unknown or revoked', () => {
+    const domain = { authorityDomain: 'haryanarera.gov.in' };
+    for (const rera_status of ['unknown', 'revoked'] as const) {
+      const result = computeProjectTrustScore(createBaseFacts({ rera_status }), domain);
+      assert.notEqual(result.label, 'Safe');
+      assert.ok((result.numericScore ?? 0) < 85);
+    }
+    assert.equal(computeProjectTrustScore(createBaseFacts(), domain).label, 'Safe');
+  });
+});

@@ -238,6 +238,15 @@ export function useLiveVoiceSession(
       const ws = new WebSocket(wsUrl);
       wsRef.current = ws;
 
+      const endUnexpectedly = () => {
+        setErrorMessage(
+          language === 'hi'
+            ? 'वॉइस कनेक्शन बंद हो गया। कृपया फिर शुरू करें या नीचे लिखकर पूछें।'
+            : 'The voice connection ended. Please start again or type your question below.'
+        );
+        stopVoiceSession();
+      };
+
       ws.onopen = () => {
         const source = inputCtx.createMediaStreamSource(stream);
         const processor = inputCtx.createScriptProcessor(4096, 1, 1);
@@ -293,8 +302,13 @@ export function useLiveVoiceSession(
           );
           stopVoiceSession();
         } else if (msg.type === 'closed') {
-          stopVoiceSession();
+          endUnexpectedly();
         }
+      };
+
+      // stopVoiceSession clears wsRef first, so this only runs when the connection drops.
+      ws.onclose = () => {
+        if (wsRef.current === ws) endUnexpectedly();
       };
 
       ws.onerror = () => {

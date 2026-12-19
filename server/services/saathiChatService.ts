@@ -50,7 +50,8 @@ export async function answerSaathiTextQuestion(params: {
 
   const recentHistory = (params.history ?? [])
     .slice(-6)
-    .map((m) => `${m.role === 'user' ? 'Buyer' : 'Saathi'}: ${m.text}`)
+    .filter((m) => typeof m?.text === 'string' && m.text.trim())
+    .map((m) => `${m.role === 'user' ? 'Buyer' : 'Saathi'}: ${m.text.slice(0, 2000)}`)
     .join('\n');
 
   const input = recentHistory

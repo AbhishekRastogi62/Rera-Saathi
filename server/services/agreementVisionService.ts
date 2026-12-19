@@ -18,7 +18,7 @@ import { APP_CONFIG } from '../../src/config/appConfig.ts';
 import { buildLanguagePromptInstruction } from '../../src/config/languages.ts';
 import type { AgreementAnalysisResult, AppLanguage } from '../../src/types/rera.ts';
 import { logFunctionCall } from '../../src/utils/logger.ts';
-import { parseAgreementResponse } from '../../src/utils/reportParser.ts';
+import { extractJsonFromModelText, parseAgreementResponse } from '../../src/utils/reportParser.ts';
 import { runLoggedInteraction } from './geminiClient.ts';
 
 const AGREEMENT_SCHEMA: Record<string, unknown> = {
@@ -116,6 +116,14 @@ export async function analyzeAgreementDocument(params: {
     thinkingLevel: APP_CONFIG.ai.thinkingLevels.agreementVision,
     jsonSchema: AGREEMENT_SCHEMA,
   });
+
+  if (!extractJsonFromModelText(result.outputText)) {
+    throw new Error(
+      params.language === 'hi'
+        ? 'रिपोर्ट पूरी नहीं बन सकी। कृपया फिर कोशिश करें।'
+        : 'Could not complete the report this time. Please try again.'
+    );
+  }
 
   return parseAgreementResponse(result.outputText, params.language);
 }

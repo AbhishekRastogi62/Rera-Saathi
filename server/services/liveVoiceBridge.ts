@@ -24,6 +24,7 @@ import { APP_CONFIG } from '../../src/config/appConfig.ts';
 import { getLanguageConfig, normalizeAppLanguage } from '../../src/config/languages.ts';
 import type { AppLanguage } from '../../src/types/rera.ts';
 import { logFunctionCall, logGenAICall } from '../../src/utils/logger.ts';
+import { allowVoiceSession } from './usageLimits.ts';
 import { formatGeminiError, getGeminiLiveClient, getLiveVoiceModel } from './geminiClient.ts';
 
 /**
@@ -83,6 +84,20 @@ export function attachGeminiLiveWebSocketServer(httpServer: HttpServer): WebSock
 
     logFunctionCall('liveWs.connection', { language });
 
+    // Cloud Run appends the real client address as the last X-Forwarded-For entry.
+    const forwarded = String(req.headers['x-forwarded-for'] ?? '').split(',').pop()?.trim();
+    if (!allowVoiceSession(forwarded || req.socket.remoteAddress || 'unknown')) {
+      sendJsonSafe(clientWs, {
+        type: 'error',
+        message:
+          language === 'hi'
+            ? 'वॉइस की सीमा पूरी हो गई है। कृपया नीचे लिखकर सवाल पूछें।'
+            : 'The voice limit has been reached. Please type your question below.',
+      });
+      clientWs.close();
+      return;
+    }
+
     const systemInstruction = buildLiveSystemInstruction(language);
     const liveConfig = {
       responseModalities: [Modality.AUDIO],
@@ -115,6 +130,16 @@ export function attachGeminiLiveWebSocketServer(httpServer: HttpServer): WebSock
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     let liveSession: any = null;
     let isClosed = false;
+    const maxDurationTimer = setTimeout(() => {
+      sendJsonSafe(clientWs, {
+        type: 'error',
+        message:
+          language === 'hi'
+            ? 'यह वॉइस सत्र 5 मिनट की सीमा पर समाप्त हुआ। जारी रखने के लिए फिर से शुरू करें।'
+            : 'This voice session ended at the 5-minute limit. Start again to continue.',
+      });
+      clientWs.close();
+    }, APP_CONFIG.limits.voiceSessionMaxMs);
 
     const sessionPromise = (async () => {
       try {
@@ -182,9 +207,11 @@ export function attachGeminiLiveWebSocketServer(httpServer: HttpServer): WebSock
               });
               sendJsonSafe(clientWs, { type: 'error', message: friendly });
             },
-            onclose: () => {
+            onclose: (event) => {
               if (!isClosed) {
+                console.warn('[WARN][LIVE] Gemini closed the session', event?.code, event?.reason);
                 sendJsonSafe(clientWs, { type: 'closed' });
+                clientWs.close();
               }
             },
           },
@@ -245,6 +272,7 @@ export function attachGeminiLiveWebSocketServer(httpServer: HttpServer): WebSock
 
     clientWs.on('close', () => {
       logFunctionCall('liveWs.close', {});
+      clearTimeout(maxDurationTimer);
       isClosed = true;
       if (liveSession) {
         try {

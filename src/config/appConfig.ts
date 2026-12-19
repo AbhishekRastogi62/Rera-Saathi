@@ -83,6 +83,14 @@ export const APP_CONFIG = {
     maxRetries: 2,
     retryBaseDelayMs: 600,
   },
+  /** Usage caps that protect the Google Cloud balance on this public app. */
+  limits: {
+    requestsPerVisitorPerHour: 30,
+    geminiCallsPerDay: 150,
+    voiceSessionsPerVisitorPerHour: 8,
+    voiceSessionsPerDay: 25,
+    voiceSessionMaxMs: 5 * 60 * 1000,
+  },
   uploads: {
     maxFileSizeBytes: 12 * 1024 * 1024, // 12 MB
     acceptedAgreementTypes: ['image/jpeg', 'image/png', 'image/webp', 'application/pdf'],

@@ -16,7 +16,7 @@
  * 2. Strict Boundary Validation: Reject empty queries, unsupported MIME types, or oversized files.
  */
 
-import { Router, type Request, type Response } from 'express';
+import { Router, type NextFunction, type Request, type Response } from 'express';
 import { APP_CONFIG } from '../../src/config/appConfig.ts';
 import { normalizeAppLanguage } from '../../src/config/languages.ts';
 import type { AppLanguage } from '../../src/types/rera.ts';
@@ -26,6 +26,7 @@ import { checkNonReraPlot } from '../services/plotCheckService.ts';
 import { checkIndiaReraProject } from '../services/projectCheckService.ts';
 import { answerSaathiTextQuestion } from '../services/saathiChatService.ts';
 import { getTranslatedUiBundle } from '../services/translationService.ts';
+import { allowVisitorRequest } from '../services/usageLimits.ts';
 
 /**
  * Normalizes incoming language parameters cleanly to a supported AppLanguage code.
@@ -52,6 +53,21 @@ export function createReraApiRouter(): Router {
       status: 'ok',
       service: APP_CONFIG.app.name,
       region: APP_CONFIG.app.defaultRegion,
+    });
+  });
+
+  // Every POST route below can call Gemini, so limit how often one visitor can use them.
+  router.use((req: Request, res: Response, next: NextFunction) => {
+    if (req.method !== 'POST' || allowVisitorRequest(req.ip ?? 'unknown')) {
+      next();
+      return;
+    }
+    const language = normalizeLanguage((req.body as { language?: string } | undefined)?.language);
+    res.status(429).json({
+      error:
+        language === 'hi'
+          ? 'आपने इस घंटे की सीमा पूरी कर ली है। कृपया थोड़ी देर बाद फिर कोशिश करें।'
+          : 'You have reached the hourly limit. Please try again a little later.',
     });
   });
 
@@ -257,7 +273,7 @@ export function createReraApiRouter(): Router {
 
     try {
       const answer = await answerSaathiTextQuestion({
-        question: body.question.trim(),
+        question: body.question.trim().slice(0, 2000),
         history: Array.isArray(body.history) ? body.history : [],
         language,
       });

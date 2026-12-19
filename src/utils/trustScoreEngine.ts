@@ -902,10 +902,12 @@ export function computeProjectTrustScore(
 
   const rawScaledScore =
     availableMax > 0 ? Math.round((totalEarned / availableMax) * 100) : null;
-  const cappedScore =
-    rawScaledScore !== null
-      ? Math.min(APP_CONFIG.trustScore.maxScoreCap, rawScaledScore)
-      : null;
+  // A project whose registration is unconfirmed or revoked must never be labelled Safe.
+  const registrationConfirmed = legalPoints !== null && facts.rera_status !== 'revoked';
+  const maxScore = registrationConfirmed
+    ? APP_CONFIG.trustScore.maxScoreCap
+    : APP_CONFIG.trustScore.safeMinScore - 1;
+  const cappedScore = rawScaledScore !== null ? Math.min(maxScore, rawScaledScore) : null;
 
   // Confidence: count how many of the 5 factors have verified official sources
   const officialFactorCount = factors.filter((f) => f.included && f.isOfficial).length;

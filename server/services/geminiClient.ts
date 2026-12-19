@@ -24,6 +24,7 @@ import { GoogleGenAI } from '@google/genai';
 import { APP_CONFIG } from '../../src/config/appConfig.ts';
 import type { GroundedSource } from '../../src/types/rera.ts';
 import { logFunctionCall, logGenAICall } from '../../src/utils/logger.ts';
+import { allowGeminiCall } from './usageLimits.ts';
 import { extractGroundedSources } from '../../src/utils/reportParser.ts';
 
 let cachedAi: GoogleGenAI | null = null;
@@ -177,7 +178,11 @@ export function formatGeminiError(error: unknown): string {
   if (/RESOURCE_EXHAUSTED|429/i.test(message)) {
     return 'Service is temporarily busy due to high demand. Please wait a moment and try again.';
   }
-  return message || 'Something went wrong while checking with Gemini. Please try again.';
+  // Provider errors start with an HTTP status or contain JSON; never show those to visitors.
+  if (!message || /^\s*(\d{3}\b|[{[])|"error"\s*:/.test(message)) {
+    return 'Something went wrong while checking with Gemini. Please try again.';
+  }
+  return message;
 }
 
 /**
@@ -198,6 +203,10 @@ export async function runLoggedInteraction(
     hasJsonSchema: Boolean(params.jsonSchema),
     thinkingLevel: params.thinkingLevel,
   });
+
+  if (!allowGeminiCall()) {
+    throw new Error("Today's free usage limit has been reached. Please try again tomorrow.");
+  }
 
   const ai = getGeminiClient();
   const startedAt = Date.now();

@@ -362,7 +362,15 @@ async function extractFactsAndScoreProject(params: {
     useGoogleSearch: true,
   });
 
-  const parsed = extractJsonFromModelText(result.outputText) ?? {};
+  const parsed = extractJsonFromModelText(result.outputText);
+  if (!parsed) {
+    // Fail instead of caching an empty report for 7 days.
+    throw new Error(
+      params.language === 'hi'
+        ? 'प्रोजेक्ट की जानकारी पूरी नहीं मिल सकी। कृपया फिर कोशिश करें।'
+        : 'Could not read the project details this time. Please try again.'
+    );
+  }
   const facts = normalizeExtractedProjectFacts(parsed, result.sources, {
     authorityDomain: params.authority.portalDomain,
   });
@@ -554,7 +562,8 @@ export async function checkIndiaReraProject(
   const cacheAndReturn = (report: ProjectTrustReport): ProjectCheckResponse => {
     const allKeys = buildProjectCacheKeys({
       language: params.language,
-      query: trimmedQuery,
+      // A chosen city must not answer the original ambiguous query for later visitors.
+      query: params.selectedCandidate ? undefined : trimmedQuery,
       projectName: report.projectName,
       city: report.detectedCity,
       state: report.detectedState,

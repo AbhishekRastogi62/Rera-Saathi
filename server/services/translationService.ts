@@ -128,7 +128,11 @@ export async function getTranslatedUiBundle(language: AppLanguage): Promise<Tran
   });
 
   const parsed = extractJsonFromModelText(result.outputText);
-  const merged = mergeTranslatedBundle(parsed ?? {});
+  if (!parsed) {
+    // Fail so the English fallback is not cached as a finished translation.
+    throw new Error('Translation is unavailable right now. Please try again.');
+  }
+  const merged = mergeTranslatedBundle(parsed);
   bundleCache.set(language, merged);
   persistDiskCache();
 

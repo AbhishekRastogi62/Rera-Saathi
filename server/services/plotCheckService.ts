@@ -21,7 +21,7 @@ import { APP_CONFIG } from '../../src/config/appConfig.ts';
 import { buildLanguagePromptInstruction } from '../../src/config/languages.ts';
 import type { AppLanguage, PlotRiskReport } from '../../src/types/rera.ts';
 import { logFunctionCall } from '../../src/utils/logger.ts';
-import { parsePlotReportResponse } from '../../src/utils/reportParser.ts';
+import { extractJsonFromModelText, parsePlotReportResponse } from '../../src/utils/reportParser.ts';
 import { runLoggedInteraction } from './geminiClient.ts';
 
 /**
@@ -110,6 +110,14 @@ export async function checkNonReraPlot(params: {
     thinkingLevel: APP_CONFIG.ai.thinkingLevels.plotCheck,
     useGoogleSearch: true,
   });
+
+  if (!extractJsonFromModelText(result.outputText)) {
+    throw new Error(
+      params.language === 'hi'
+        ? 'रिपोर्ट पूरी नहीं बन सकी। कृपया फिर कोशिश करें।'
+        : 'Could not complete the report this time. Please try again.'
+    );
+  }
 
   return parsePlotReportResponse(
     result.outputText,
