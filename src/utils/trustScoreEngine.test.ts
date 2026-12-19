@@ -241,3 +241,17 @@ describe('unconfirmed registration', () => {
     assert.equal(computeProjectTrustScore(createBaseFacts(), domain).label, 'Safe');
   });
 });
+
+describe('official source checks', () => {
+  it('rejects unresolved redirect links and broker look-alike sites', () => {
+    const redirect = 'https://vertexaisearch.cloud.google.com/grounding-api-redirect/abc';
+    const options = { developerName: 'DLF Limited' };
+    assert.equal(classifySourceOfficiality(redirect, true, options), false);
+    assert.equal(classifySourceOfficiality('https://dlfinfo.com/dlf-the-camellias', true, options), false);
+    assert.equal(classifySourceOfficiality('https://thecamellias.dlf.in/', true, options), true);
+    assert.equal(
+      classifySourceOfficiality('https://www.acmebuilders.com/', true, { developerName: 'Acme Builders' }),
+      true
+    );
+  });
+});

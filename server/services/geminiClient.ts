@@ -24,6 +24,7 @@ import { GoogleGenAI } from '@google/genai';
 import { APP_CONFIG } from '../../src/config/appConfig.ts';
 import type { GroundedSource } from '../../src/types/rera.ts';
 import { logFunctionCall, logGenAICall } from '../../src/utils/logger.ts';
+import { resolveGroundingLinks } from './groundingLinks.ts';
 import { allowGeminiCall } from './usageLimits.ts';
 import { extractGroundedSources } from '../../src/utils/reportParser.ts';
 
@@ -245,8 +246,10 @@ export async function runLoggedInteraction(
     try {
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const interaction = await ai.interactions.create(requestPayload as any);
-      const outputText = interaction.output_text?.trim() ?? '';
-      const sources = extractGroundedSources(interaction.steps);
+      const { outputText, sources } = await resolveGroundingLinks(
+        interaction.output_text?.trim() ?? '',
+        extractGroundedSources(interaction.steps)
+      );
       const durationMs = Date.now() - startedAt;
 
       logGenAICall({

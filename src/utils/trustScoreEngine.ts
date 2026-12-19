@@ -320,16 +320,22 @@ export function classifySourceOfficiality(
       .filter((token) => token.length >= 3 && !GENERIC_DEVELOPER_WORDS.has(token));
 
     const hostRoot = host.split('.')[0] ?? '';
-    if (tokens.some((token) => hostRoot.includes(token))) {
+    // Every other part of the name must be a generic company word, so a broker site such as
+    // dlfinfo.com is not mistaken for the developer's own site.
+    const isDeveloperHost = tokens.some((token) => {
+      if (!hostRoot.includes(token)) return false;
+      let rest = hostRoot;
+      for (const word of [...tokens, ...GENERIC_DEVELOPER_WORDS, 'india']) {
+        if (word.length >= 3) rest = rest.replace(word, '');
+      }
+      return rest.replace(/-/g, '') === '';
+    });
+    if (isDeveloperHost) {
       return true;
     }
   }
 
-  // If URL is an unresolved Google redirect without recognizable domain title, trust model hint only if true
-  if (host === 'vertexaisearch.cloud.google.com') {
-    return Boolean(modelIsOfficial);
-  }
-
+  // An unresolved Google redirect link falls through here: its real website is unknown.
   return false;
 }
 
