@@ -1,0 +1,2236 @@
+<!-- Saathi — Design System Board -->
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Saathi — Design System Board</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#F4F3EE',
+        'surface': '#FFFFFF',
+        'surface-soft': '#EAE7DC',
+        'primary-sage': '#9AA68E',
+        'sage-tint': '#E9F5DA',
+        'on-sage': '#151E0E',
+        'on-sage-tint': '#293322',
+        'deep-olive': '#3E4A3D',
+        'on-deep-olive': '#FFFFFF',
+        'blush': '#EFD3CE',
+        'blush-tint': '#FFEDEA',
+        'on-blush': '#3D2C29',
+        'on-surface': '#2B2F2A',
+        'on-surface-secondary': '#5E5F5B',
+        'on-surface-muted': '#7A7D76',
+        'outline-soft': '#DDDAD0',
+        'safe': '#5E7A5A',
+        'safe-tint': '#E6EFE4',
+        'on-safe-tint': '#1D361C',
+        'check': '#C9A15B',
+        'check-tint': '#FAF1E1',
+        'on-check-tint': '#422C00',
+        'risky': '#B5655F',
+        'risky-tint': '#F9E9E7',
+        'on-risky-tint': '#581C1A',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'score': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'hindi': ['"Noto Sans Devanagari"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-hero': ['40px', { lineHeight: '44px', letterSpacing: '-1.2px', fontWeight: '300' }],
+        'display-hero-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.8px', fontWeight: '300' }],
+        'score-lg': ['44px', { lineHeight: '48px', letterSpacing: '-1px', fontWeight: '600' }],
+        'score-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.8px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'title-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'hindi-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '1.4px', fontWeight: '500' }],
+        'label-xs': ['12px', { lineHeight: '12px', letterSpacing: '1.6px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'press': '120ms',
+        'settle': '280ms',
+      },
+      transitionDelay: {
+        'press': '0ms',
+        'settle': '0ms',
+      },
+      transitionTimingFunction: {
+        'press': 'ease-out',
+        'settle': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-background text-on-surface font-body p-xl">
+
+  <main class="max-w-[1120px] mx-auto flex flex-col gap-xl">
+
+    <!-- Header & Logo -->
+    <header class="flex flex-wrap items-end justify-between gap-lg pb-lg border-b border-outline-soft">
+      <div class="flex flex-col gap-sm">
+        <span class="font-label text-label-sm uppercase text-on-surface-secondary" data-design-text-token="label-sm">DESIGN SYSTEM BOARD · RERA SAATHI</span>
+        <div class="flex flex-col">
+          <span class="font-label text-label-xs uppercase text-on-surface-secondary tracking-[0.18em]">RERA · ALL-INDIA</span>
+          <span class="font-headline font-semibold text-headline-lg text-deep-olive tracking-tight leading-none mt-xs">
+            Saathi<span class="text-primary-sage">.</span>
+          </span>
+        </div>
+      </div>
+      <div class="flex flex-col items-end gap-xs">
+        <span class="font-body text-body-md text-on-surface-secondary">Check before you pay.</span>
+        <span class="font-label text-label-sm uppercase text-on-surface-secondary">iOS · LIGHT MODE · APPLE HEALTH &amp; WALLET INSPIRED</span>
+      </div>
+    </header>
+
+    <!-- 1. Colour Swatches with Tints -->
+    <section class="flex flex-col gap-md">
+      <h2 class="font-label text-label-sm uppercase text-on-surface-secondary">01 · COLOUR SWATCHES &amp; TINTS</h2>
+      <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-md">
+        <!-- Warm Off-White -->
+        <div class="bg-surface rounded-xl p-md shadow-[0_12px_32px_-8px_rgba(43,47,42,0.06)] flex flex-col gap-sm">
+          <div class="h-16 rounded-lg bg-background border border-outline-soft"></div>
+          <div class="flex flex-col">
+            <span class="font-body text-body-sm font-medium text-on-surface">Warm Off-White</span>
+            <span class="font-label text-label-xs text-on-surface-secondary">#F4F3EE · Ground</span>
+          </div>
+        </div>
+        <!-- Surface & Soft Panel -->
+        <div class="bg-surface rounded-xl p-md shadow-[0_12px_32px_-8px_rgba(43,47,42,0.06)] flex flex-col gap-sm">
+          <div class="h-16 rounded-lg overflow-hidden grid grid-cols-2 border border-outline-soft">
+            <div class="bg-surface"></div>
+            <div class="bg-surface-soft"></div>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-body text-body-sm font-medium text-on-surface">White &amp; Soft</span>
+            <span class="font-label text-label-xs text-on-surface-secondary">#FFFFFF / #EAE7DC</span>
+          </div>
+        </div>
+        <!-- Primary Sage & Tint -->
+        <div class="bg-surface rounded-xl p-md shadow-[0_12px_32px_-8px_rgba(43,47,42,0.06)] flex flex-col gap-sm">
+          <div class="h-16 rounded-lg overflow-hidden grid grid-cols-2">
+            <div class="bg-primary-sage"></div>
+            <div class="bg-sage-tint"></div>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-body text-body-sm font-medium text-on-surface">Primary Sage</span>
+            <span class="font-label text-label-xs text-on-surface-secondary">#9AA68E / #E9F5DA</span>
+          </div>
+        </div>
+        <!-- Deep Olive -->
+        <div class="bg-surface rounded-xl p-md shadow-[0_12px_32px_-8px_rgba(43,47,42,0.06)] flex flex-col gap-sm">
+          <div class="h-16 rounded-lg bg-deep-olive"></div>
+          <div class="flex flex-col">
+            <span class="font-body text-body-sm font-medium text-on-surface">Deep Olive</span>
+            <span class="font-label text-label-xs text-on-surface-secondary">#3E4A3D · Primary</span>
+          </div>
+        </div>
+        <!-- Blush & Tint -->
+        <div class="bg-surface rounded-xl p-md shadow-[0_12px_32px_-8px_rgba(43,47,42,0.06)] flex flex-col gap-sm">
+          <div class="h-16 rounded-lg overflow-hidden grid grid-cols-2">
+            <div class="bg-blush"></div>
+            <div class="bg-blush-tint"></div>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-body text-body-sm font-medium text-on-surface">Blush Notice</span>
+            <span class="font-label text-label-xs text-on-surface-secondary">#EFD3CE / #FFEDEA</span>
+          </div>
+        </div>
+        <!-- Statuses -->
+        <div class="bg-surface rounded-xl p-md shadow-[0_12px_32px_-8px_rgba(43,47,42,0.06)] flex flex-col gap-sm">
+          <div class="h-16 rounded-lg overflow-hidden grid grid-cols-3">
+            <div class="bg-safe"></div>
+            <div class="bg-check"></div>
+            <div class="bg-risky"></div>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-body text-body-sm font-medium text-on-surface">Status Hues</span>
+            <span class="font-label text-label-xs text-on-surface-secondary">Safe · Check · Risky</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Type Specimens & Logo -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-lg">
+      <div class="lg:col-span-7 bg-surface rounded-xl p-lg shadow-[0_12px_32px_-8px_rgba(43,47,42,0.06)] flex flex-col gap-lg">
+        <span class="font-label text-label-sm uppercase text-on-surface-secondary">02 · TYPE SPECIMENS</span>
+        <div class="flex flex-col gap-xs">
+          <span class="font-label text-label-xs uppercase text-on-surface-secondary">HEADLINE · MANROPE LIGHT 40PX</span>
+          <p class="font-display text-display-hero text-deep-olive">Namaste, Abhishek</p>
+        </div>
+        <div class="flex flex-col gap-xs">
+          <span class="font-label text-label-xs uppercase text-on-surface-secondary">PAGE TITLE · MANROPE BOLD 32PX</span>
+          <p class="font-headline text-headline-lg text-deep-olive">Check a Project</p>
+        </div>
+        <div class="flex flex-col gap-xs">
+          <span class="font-label text-label-xs uppercase text-on-surface-secondary">BODY · PLUS JAKARTA SANS &amp; NOTO SANS DEVANAGARI</span>
+          <p class="font-body text-body-md text-on-surface">Verified on UP RERA. Zero active possession delays reported across 4 towers.</p>
+          <p class="font-hindi text-hindi-md text-on-surface-secondary">क्या इस प्रोजेक्ट में कोई देरी है?</p>
+        </div>
+        <div class="flex flex-col gap-xs">
+          <span class="font-label text-label-xs uppercase text-on-surface-secondary">LABEL · UPPERCASE WIDE TRACKING</span>
+          <p class="font-label text-label-sm uppercase text-on-surface-secondary">UPRERAPRJ41520 · LAST CHECKED</p>
+        </div>
+      </div>
+
+      <!-- Trust Seal & Paper Card -->
+      <div class="lg:col-span-5 flex flex-col gap-lg">
+        <!-- Trust Seal -->
+        <div class="bg-surface rounded-xl p-lg shadow-[0_12px_32px_-8px_rgba(43,47,42,0.06)] flex flex-col items-center gap-md">
+          <span class="font-label text-label-sm uppercase text-on-surface-secondary self-start">03 · THE TRUST SEAL</span>
+          <div class="relative w-40 h-40 flex items-center justify-center">
+            <svg class="w-40 h-40 text-primary-sage" viewBox="0 0 160 160" fill="none" aria-hidden="true">
+              <circle cx="80" cy="80" r="74" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 6"></circle>
+              <circle cx="80" cy="80" r="64" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.45"></circle>
+              <circle cx="80" cy="80" r="56" fill="#F4F3EE" fill-opacity="0.5"></circle>
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center">
+              <div class="flex items-baseline gap-0.5 tabular-nums">
+                <span class="font-score text-score-lg text-deep-olive">82</span>
+                <span class="font-body text-body-sm text-on-surface-secondary">/100</span>
+              </div>
+            </div>
+          </div>
+          <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-safe-tint text-on-safe-tint font-label text-label-sm uppercase">
+            <span class="w-1.5 h-1.5 rounded-full bg-safe"></span>
+            Safe
+          </span>
+        </div>
+
+        <!-- Paper Card -->
+        <div class="bg-surface rounded-xl overflow-hidden shadow-[0_12px_32px_-8px_rgba(43,47,42,0.06)]">
+          <div class="h-[3px] w-full bg-risky"></div>
+          <div class="p-lg flex flex-col gap-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm uppercase text-on-surface-secondary">04 · PAPER CARD</span>
+              <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-risky-tint text-on-risky-tint font-label text-label-sm uppercase">
+                <span class="w-1.5 h-1.5 rounded-full bg-risky"></span>
+                Risky
+              </span>
+            </div>
+            <p class="font-title text-title-md text-on-surface">20% cancellation forfeiture</p>
+            <span class="font-label text-label-sm uppercase text-on-surface-secondary">Clause 11.2 · Page 9</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Buttons, Chips, Status Pills & Bottom Bar -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-lg">
+      <div class="lg:col-span-7 bg-surface rounded-xl p-lg shadow-[0_12px_32px_-8px_rgba(43,47,42,0.06)] flex flex-col gap-lg">
+        <span class="font-label text-label-sm uppercase text-on-surface-secondary">05 · BUTTONS, CHIPS &amp; STATUS PILLS</span>
+        <div class="flex flex-wrap items-center gap-md">
+          <button type="button" class="px-lg py-md rounded-full bg-deep-olive text-on-deep-olive font-body text-body-md font-medium shadow-sm">Primary</button>
+          <button type="button" class="px-lg py-md rounded-full bg-surface-soft text-on-surface font-body text-body-md font-medium">Secondary</button>
+          <button type="button" class="px-lg py-md rounded-full bg-surface text-deep-olive font-body text-body-md font-medium shadow-sm border border-outline-soft">Inverted</button>
+          <button type="button" class="px-lg py-md rounded-full border border-deep-olive text-deep-olive font-body text-body-md font-medium">Outlined</button>
+        </div>
+        <div class="flex flex-wrap items-center gap-sm">
+          <span class="px-md py-xs rounded-full bg-surface-soft text-on-surface font-label text-label-sm">EN | हिं</span>
+          <span class="px-md py-xs rounded-full bg-deep-olive text-on-deep-olive font-label text-label-sm">Detected · Uttar Pradesh RERA</span>
+          <span class="px-md py-xs rounded-full bg-sage-tint text-on-sage-tint font-label text-label-sm">Selected · UP RERA</span>
+          <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-safe-tint text-on-safe-tint font-label text-label-sm uppercase">
+            <span class="w-1.5 h-1.5 rounded-full bg-safe"></span>Safe
+          </span>
+          <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-check-tint text-on-check-tint font-label text-label-sm uppercase">
+            <span class="w-1.5 h-1.5 rounded-full bg-check"></span>Check
+          </span>
+          <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-risky-tint text-on-risky-tint font-label text-label-sm uppercase">
+            <span class="w-1.5 h-1.5 rounded-full bg-risky"></span>Risky
+          </span>
+        </div>
+      </div>
+
+      <!-- Bottom Bar -->
+      <div class="lg:col-span-5 bg-surface-soft rounded-xl p-lg flex flex-col justify-between gap-lg">
+        <span class="font-label text-label-sm uppercase text-on-surface-secondary">06 · FLOATING FROSTED BOTTOM BAR</span>
+        <nav aria-label="Bottom navigation preview" class="relative bg-background/85 backdrop-blur-md rounded-xl px-md py-sm shadow-[0_12px_32px_-8px_rgba(43,47,42,0.10)] grid grid-cols-5 items-center">
+          <div class="flex flex-col items-center gap-1 text-deep-olive">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path>
+            </svg>
+            <span class="font-label text-label-xs">Home</span>
+          </div>
+          <div class="flex flex-col items-center gap-1 text-on-surface-secondary">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle>
+              <line x1="20" y1="20" x2="16" y2="16"></line>
+            </svg>
+            <span class="font-label text-label-xs">Check</span>
+          </div>
+          <div class="flex flex-col items-center -mt-7">
+            <div class="w-12 h-12 rounded-full bg-deep-olive text-on-deep-olive flex items-center justify-center shadow-lg">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 7V5a1 1 0 0 1 1-1h2"></path><path d="M17 4h2a1 1 0 0 1 1 1v2"></path>
+                <path d="M20 17v2a1 1 0 0 1-1 1h-2"></path><path d="M7 20H5a1 1 0 0 1-1-1v-2"></path>
+                <line x1="7" y1="12" x2="17" y2="12"></line>
+              </svg>
+            </div>
+            <span class="font-label text-label-xs text-deep-olive mt-1">Scan</span>
+          </div>
+          <div class="flex flex-col items-center gap-1 text-on-surface-secondary">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+            </svg>
+            <span class="font-label text-label-xs">Docs</span>
+          </div>
+          <div class="flex flex-col items-center gap-1 text-on-surface-secondary">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="8" r="4"></circle>
+              <path d="M5 20a7 7 0 0 1 14 0"></path>
+            </svg>
+            <span class="font-label text-label-xs">Profile</span>
+          </div>
+        </nav>
+      </div>
+    </section>
+
+  </main>
+
+
+
+</body></html>
+
+<!-- 1. Home -->
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Saathi — Home</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#F4F3EE',
+        'surface': '#FFFFFF',
+        'surface-soft': '#EAE7DC',
+        'primary-sage': '#9AA68E',
+        'sage-tint': '#E9F5DA',
+        'on-sage': '#151E0E',
+        'on-sage-tint': '#293322',
+        'deep-olive': '#3E4A3D',
+        'on-deep-olive': '#FFFFFF',
+        'blush': '#EFD3CE',
+        'blush-tint': '#FFEDEA',
+        'on-blush': '#3D2C29',
+        'on-surface': '#2B2F2A',
+        'on-surface-secondary': '#5E5F5B',
+        'on-surface-muted': '#7A7D76',
+        'outline-soft': '#DDDAD0',
+        'safe': '#5E7A5A',
+        'safe-tint': '#E6EFE4',
+        'on-safe-tint': '#1D361C',
+        'check': '#C9A15B',
+        'check-tint': '#FAF1E1',
+        'on-check-tint': '#422C00',
+        'risky': '#B5655F',
+        'risky-tint': '#F9E9E7',
+        'on-risky-tint': '#581C1A',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'score': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'hindi': ['"Noto Sans Devanagari"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-hero': ['40px', { lineHeight: '44px', letterSpacing: '-1.2px', fontWeight: '300' }],
+        'display-hero-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.8px', fontWeight: '300' }],
+        'score-lg': ['44px', { lineHeight: '48px', letterSpacing: '-1px', fontWeight: '600' }],
+        'score-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.8px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'title-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'hindi-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '1.4px', fontWeight: '500' }],
+        'label-xs': ['12px', { lineHeight: '12px', letterSpacing: '1.6px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'press': '120ms',
+        'settle': '280ms',
+      },
+      transitionDelay: {
+        'press': '0ms',
+        'settle': '0ms',
+      },
+      transitionTimingFunction: {
+        'press': 'ease-out',
+        'settle': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-background text-on-surface font-body">
+  <div class="min-h-[884px] max-w-[390px] mx-auto relative pb-2xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Bar (no background, soft fade) -->
+    <header class="sticky top-0 z-20 px-lg pt-md pb-md bg-gradient-to-b from-background via-background/95 to-transparent flex items-center justify-between">
+      <div class="flex flex-col">
+        <span class="font-label text-label-xs uppercase text-on-surface-secondary" data-design-text-token="label-xs">RERA · ALL-INDIA</span>
+        <span class="font-headline font-semibold text-title-md text-deep-olive leading-none mt-xs inline-flex items-baseline" data-design-text-token="title-md">
+          Saathi<span class="inline-block w-1.5 h-1.5 rounded-full bg-primary-sage ml-0.5" aria-hidden="true"></span>
+        </span>
+      </div>
+      <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" class="inline-flex items-center px-md py-xs rounded-full bg-surface-soft text-on-surface font-label text-label-sm tracking-normal">
+        <span data-design-text-token="label-sm">EN | हिं</span>
+      </button>
+    </header>
+
+    <main class="px-lg flex flex-col gap-xl pt-sm pb-2xl">
+
+      <!-- Hero Greeting with Faint Blueprint Skyline -->
+      <section class="relative pt-sm pb-xs">
+        <svg class="absolute -top-2 right-0 w-56 h-32 text-deep-olive opacity-[0.05] pointer-events-none" viewBox="0 0 220 120" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+          <path d="M10 110H210"></path>
+          <path d="M24 110V48H68V110"></path>
+          <path d="M68 110V24H124V110"></path>
+          <path d="M124 110V56H172V110"></path>
+          <path d="M172 110V38H202V110"></path>
+          <line x1="24" y1="68" x2="68" y2="68"></line>
+          <line x1="68" y1="48" x2="124" y2="48"></line>
+          <line x1="68" y1="74" x2="124" y2="74"></line>
+          <line x1="96" y1="24" x2="96" y2="110" stroke-dasharray="3 3"></line>
+          <line x1="124" y1="82" x2="172" y2="82"></line>
+        </svg>
+        <h1 class="font-display text-display-hero text-deep-olive text-balance" data-design-text-token="display-hero">Namaste, Abhishek</h1>
+        <p class="font-body text-body-md text-on-surface-secondary mt-sm" data-design-text-token="body-md">Check before you pay.</p>
+      </section>
+
+      <!-- Hero Card: Last Checked -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface rounded-xl p-lg shadow-[0_12px_32px_-8px_rgba(43,47,42,0.06)] flex items-center justify-between gap-md">
+        <div class="flex flex-col gap-xs">
+          <span class="font-label text-label-sm uppercase text-on-surface-secondary" data-design-text-token="label-sm">LAST CHECKED</span>
+          <h2 class="font-title text-title-md text-deep-olive" data-design-text-token="title-md">ATS Destinaire</h2>
+          <p class="font-body text-body-sm text-on-surface-secondary" data-design-text-token="body-sm">Greater Noida · UP RERA</p>
+        </div>
+
+        <!-- Compact Trust Seal + Safe Pill -->
+        <div class="flex flex-col items-center gap-xs shrink-0">
+          <div class="relative w-20 h-20 flex items-center justify-center">
+            <svg class="w-20 h-20 text-primary-sage" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+              <circle cx="40" cy="40" r="37" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 4"></circle>
+              <circle cx="40" cy="40" r="31" stroke="currentColor" stroke-width="1" stroke-opacity="0.45"></circle>
+            </svg>
+            <span class="absolute font-score text-score-lg-mobile text-deep-olive tabular-nums" data-design-text-token="score-lg-mobile">82</span>
+          </div>
+          <span data-component-id="badge-safe" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-safe-tint text-on-safe-tint font-label text-label-xs uppercase tracking-normal">
+            <span class="w-1.5 h-1.5 rounded-full bg-safe"></span>
+            <span data-design-text-token="label-xs">Safe</span>
+          </span>
+        </div>
+      </article>
+
+      <!-- 2x2 Quick Action Tiles -->
+      <section class="grid grid-cols-2 gap-md">
+        <a href="#" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface rounded-xl p-lg shadow-[0_12px_32px_-8px_rgba(43,47,42,0.06)] flex flex-col gap-md h-full">
+          <span class="w-11 h-11 rounded-full bg-sage-tint text-on-sage-tint flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path>
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+              <line x1="12" y1="19" x2="12" y2="22"></line>
+            </svg>
+          </span>
+          <div class="flex flex-col gap-xs">
+            <span class="font-title text-body-md font-semibold text-deep-olive">Talk to Saathi</span>
+            <span class="font-body text-body-sm text-on-surface-secondary" data-design-text-token="body-sm">Ask in Hindi or English</span>
+          </div>
+        </a>
+
+        <a href="#" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface rounded-xl p-lg shadow-[0_12px_32px_-8px_rgba(43,47,42,0.06)] flex flex-col gap-md h-full">
+          <span class="w-11 h-11 rounded-full bg-sage-tint text-on-sage-tint flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              <path d="M9 12l2 2 4-4"></path>
+            </svg>
+          </span>
+          <div class="flex flex-col gap-xs">
+            <span class="font-title text-body-md font-semibold text-deep-olive">Check a Project</span>
+            <span class="font-body text-body-sm text-on-surface-secondary" data-design-text-token="body-sm">Any state&#39;s RERA</span>
+          </div>
+        </a>
+
+        <a href="#" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface rounded-xl p-lg shadow-[0_12px_32px_-8px_rgba(43,47,42,0.06)] flex flex-col gap-md h-full">
+          <span class="w-11 h-11 rounded-full bg-sage-tint text-on-sage-tint flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="8" y1="13" x2="16" y2="13"></line>
+              <line x1="8" y1="17" x2="13" y2="17"></line>
+            </svg>
+          </span>
+          <div class="flex flex-col gap-xs">
+            <span class="font-title text-body-md font-semibold text-deep-olive">Read my Agreement</span>
+            <span class="font-body text-body-sm text-on-surface-secondary" data-design-text-token="body-sm">Find risky clauses</span>
+          </div>
+        </a>
+
+        <a href="#" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface rounded-xl p-lg shadow-[0_12px_32px_-8px_rgba(43,47,42,0.06)] flex flex-col gap-md h-full">
+          <span class="w-11 h-11 rounded-full bg-sage-tint text-on-sage-tint flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+          </span>
+          <div class="flex flex-col gap-xs">
+            <span class="font-title text-body-md font-semibold text-deep-olive">Check a Plot</span>
+            <span class="font-body text-body-sm text-on-surface-secondary" data-design-text-token="body-sm">Khasra, Khatauni and map</span>
+          </div>
+        </a>
+      </section>
+
+      <!-- Blush Notice Card -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-blush rounded-xl p-lg flex items-center justify-between gap-md">
+        <p class="font-body text-body-md text-on-blush" data-design-text-token="body-md">3 risky clauses in your last agreement</p>
+        <svg class="w-5 h-5 text-on-blush shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 18l6-6-6-6"></path>
+        </svg>
+      </article>
+
+    </main>
+
+    <!-- Floating Frosted Bottom Bar -->
+    <nav aria-label="Primary navigation" class="fixed bottom-4 left-lg right-lg max-w-[342px] mx-auto bg-background/85 backdrop-blur-md rounded-xl px-sm py-sm shadow-[0_12px_32px_-8px_rgba(43,47,42,0.12)] grid grid-cols-5 items-center z-30">
+      <a href="#" class="flex flex-col items-center gap-1 text-deep-olive">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path>
+        </svg>
+        <span class="font-label text-label-xs tracking-normal">Home</span>
+      </a>
+      <a href="#" class="flex flex-col items-center gap-1 text-on-surface-secondary">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="20" y1="20" x2="16" y2="16"></line>
+        </svg>
+        <span class="font-label text-label-xs tracking-normal">Check</span>
+      </a>
+      <div class="flex flex-col items-center -mt-7">
+        <button type="button" aria-label="Scan" class="w-12 h-12 rounded-full bg-deep-olive text-on-deep-olive flex items-center justify-center shadow-lg">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 7V5a1 1 0 0 1 1-1h2"></path><path d="M17 4h2a1 1 0 0 1 1 1v2"></path>
+            <path d="M20 17v2a1 1 0 0 1-1 1h-2"></path><path d="M7 20H5a1 1 0 0 1-1-1v-2"></path>
+            <line x1="7" y1="12" x2="17" y2="12"></line>
+          </svg>
+        </button>
+        <span class="font-label text-label-xs tracking-normal text-deep-olive mt-1">Scan</span>
+      </div>
+      <a href="#" class="flex flex-col items-center gap-1 text-on-surface-secondary min-w-0">
+        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+          <polyline points="14 2 14 8 20 8"></polyline>
+        </svg>
+        <span class="font-label text-label-xs tracking-normal truncate max-w-full">Documents</span>
+      </a>
+      <a href="#" class="flex flex-col items-center gap-1 text-on-surface-secondary">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="8" r="4"></circle>
+          <path d="M5 20a7 7 0 0 1 14 0"></path>
+        </svg>
+        <span class="font-label text-label-xs tracking-normal">Profile</span>
+      </a>
+    </nav>
+
+  </div>
+
+
+</body></html>
+
+<!-- 2. Check a Project -->
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Saathi — Check a Project</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#F4F3EE',
+        'surface': '#FFFFFF',
+        'surface-soft': '#EAE7DC',
+        'primary-sage': '#9AA68E',
+        'sage-tint': '#E9F5DA',
+        'on-sage': '#151E0E',
+        'on-sage-tint': '#293322',
+        'deep-olive': '#3E4A3D',
+        'on-deep-olive': '#FFFFFF',
+        'blush': '#EFD3CE',
+        'blush-tint': '#FFEDEA',
+        'on-blush': '#3D2C29',
+        'on-surface': '#2B2F2A',
+        'on-surface-secondary': '#5E5F5B',
+        'on-surface-muted': '#7A7D76',
+        'outline-soft': '#DDDAD0',
+        'safe': '#5E7A5A',
+        'safe-tint': '#E6EFE4',
+        'on-safe-tint': '#1D361C',
+        'check': '#C9A15B',
+        'check-tint': '#FAF1E1',
+        'on-check-tint': '#422C00',
+        'risky': '#B5655F',
+        'risky-tint': '#F9E9E7',
+        'on-risky-tint': '#581C1A',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'score': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'hindi': ['"Noto Sans Devanagari"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-hero': ['40px', { lineHeight: '44px', letterSpacing: '-1.2px', fontWeight: '300' }],
+        'display-hero-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.8px', fontWeight: '300' }],
+        'score-lg': ['44px', { lineHeight: '48px', letterSpacing: '-1px', fontWeight: '600' }],
+        'score-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.8px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'title-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'hindi-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '1.4px', fontWeight: '500' }],
+        'label-xs': ['12px', { lineHeight: '12px', letterSpacing: '1.6px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'press': '120ms',
+        'settle': '280ms',
+      },
+      transitionDelay: {
+        'press': '0ms',
+        'settle': '0ms',
+      },
+      transitionTimingFunction: {
+        'press': 'ease-out',
+        'settle': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-background text-on-surface font-body">
+  <div class="min-h-[884px] max-w-[390px] mx-auto relative pb-2xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Bar -->
+    <header class="sticky top-0 z-20 px-lg pt-md pb-md bg-gradient-to-b from-background via-background/95 to-transparent flex items-center justify-between">
+      <div class="flex flex-col">
+        <span class="font-label text-label-xs uppercase text-on-surface-secondary" data-design-text-token="label-xs">RERA · ALL-INDIA</span>
+        <span class="font-headline font-semibold text-title-md text-deep-olive leading-none mt-xs inline-flex items-baseline" data-design-text-token="title-md">
+          Saathi<span class="inline-block w-1.5 h-1.5 rounded-full bg-primary-sage ml-0.5" aria-hidden="true"></span>
+        </span>
+      </div>
+      <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" class="inline-flex items-center px-md py-xs rounded-full bg-surface-soft text-on-surface font-label text-label-sm tracking-normal">
+        <span data-design-text-token="label-sm">EN | हिं</span>
+      </button>
+    </header>
+
+    <main class="px-lg flex flex-col gap-xl pt-sm pb-2xl">
+
+      <!-- Page Title -->
+      <section class="flex flex-col gap-md">
+        <h1 class="font-headline text-headline-lg text-deep-olive" data-design-text-token="headline-lg">Check a Project</h1>
+
+        <!-- Tall Soft Search Field -->
+        <div class="bg-surface rounded-xl px-lg py-md shadow-[0_12px_32px_-8px_rgba(43,47,42,0.06)] flex items-center justify-between gap-md">
+          <div class="flex items-center gap-sm flex-1">
+            <svg class="w-5 h-5 text-on-surface-secondary shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle>
+              <line x1="20" y1="20" x2="16" y2="16"></line>
+            </svg>
+            <input type="text" placeholder="Project, builder or RERA number" aria-label="Project, builder or RERA number" class="w-full bg-transparent border-0 p-0 font-body text-body-md text-on-surface placeholder:text-on-surface-secondary focus:ring-0">
+          </div>
+          <button type="button" aria-label="Voice search" class="text-deep-olive shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path>
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+              <line x1="12" y1="19" x2="12" y2="22"></line>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Detected State Pill -->
+        <div>
+          <span data-component-id="chip-detected" data-component-type="chip" data-component-variant="assist" class="inline-flex items-center gap-xs px-md py-sm rounded-full bg-deep-olive text-on-deep-olive font-label text-label-sm tracking-normal">
+            <span data-design-text-token="label-sm">Detected · Uttar Pradesh RERA</span>
+          </span>
+        </div>
+      </section>
+
+      <!-- Popular Near You -->
+      <section class="flex flex-col gap-md">
+        <span class="font-label text-label-sm uppercase text-on-surface-secondary" data-design-text-token="label-sm">POPULAR NEAR YOU</span>
+
+        <div class="flex flex-col gap-md">
+          <!-- Row 1 -->
+          <a href="#" class="bg-surface rounded-xl p-lg shadow-[0_12px_32px_-8px_rgba(43,47,42,0.06)] flex items-center justify-between gap-md">
+            <div class="flex flex-col gap-xs">
+              <h2 class="font-title text-title-md text-deep-olive" data-design-text-token="title-md">ATS Destinaire</h2>
+              <p class="font-body text-body-sm text-on-surface-secondary" data-design-text-token="body-sm">Sector 1, Greater Noida West</p>
+            </div>
+            <span class="inline-flex items-center justify-center w-11 h-11 rounded-full border border-primary-sage bg-safe-tint text-on-safe-tint font-score text-body-md font-semibold tabular-nums shrink-0" data-design-text-token="body-md">82</span>
+          </a>
+
+          <!-- Row 2 -->
+          <a href="#" class="bg-surface rounded-xl p-lg shadow-[0_12px_32px_-8px_rgba(43,47,42,0.06)] flex items-center justify-between gap-md">
+            <div class="flex flex-col gap-xs">
+              <h2 class="font-title text-title-md text-deep-olive" data-design-text-token="title-md">Gaur Saundaryam</h2>
+              <p class="font-body text-body-sm text-on-surface-secondary" data-design-text-token="body-sm">Techzone IV, Greater Noida</p>
+            </div>
+            <span class="inline-flex items-center justify-center w-11 h-11 rounded-full border border-primary-sage bg-safe-tint text-on-safe-tint font-score text-body-md font-semibold tabular-nums shrink-0" data-design-text-token="body-md">88</span>
+          </a>
+
+          <!-- Row 3 -->
+          <a href="#" class="bg-surface rounded-xl p-lg shadow-[0_12px_32px_-8px_rgba(43,47,42,0.06)] flex items-center justify-between gap-md">
+            <div class="flex flex-col gap-xs">
+              <h2 class="font-title text-title-md text-deep-olive" data-design-text-token="title-md">Mahagun Mywoods</h2>
+              <p class="font-body text-body-sm text-on-surface-secondary" data-design-text-token="body-sm">Sector 16C, Noida Extension</p>
+            </div>
+            <span class="inline-flex items-center justify-center w-11 h-11 rounded-full border border-check bg-check-tint text-on-check-tint font-score text-body-md font-semibold tabular-nums shrink-0" data-design-text-token="body-md">71</span>
+          </a>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Floating Frosted Bottom Bar -->
+    <nav aria-label="Primary navigation" class="fixed bottom-4 left-lg right-lg max-w-[342px] mx-auto bg-background/85 backdrop-blur-md rounded-xl px-sm py-sm shadow-[0_12px_32px_-8px_rgba(43,47,42,0.12)] grid grid-cols-5 items-center z-30">
+      <a href="#" class="flex flex-col items-center gap-1 text-on-surface-secondary">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path>
+        </svg>
+        <span class="font-label text-label-xs tracking-normal">Home</span>
+      </a>
+      <a href="#" class="flex flex-col items-center gap-1 text-deep-olive">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="20" y1="20" x2="16" y2="16"></line>
+        </svg>
+        <span class="font-label text-label-xs tracking-normal">Check</span>
+      </a>
+      <div class="flex flex-col items-center -mt-7">
+        <button type="button" aria-label="Scan" class="w-12 h-12 rounded-full bg-deep-olive text-on-deep-olive flex items-center justify-center shadow-lg">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 7V5a1 1 0 0 1 1-1h2"></path><path d="M17 4h2a1 1 0 0 1 1 1v2"></path>
+            <path d="M20 17v2a1 1 0 0 1-1 1h-2"></path><path d="M7 20H5a1 1 0 0 1-1-1v-2"></path>
+            <line x1="7" y1="12" x2="17" y2="12"></line>
+          </svg>
+        </button>
+        <span class="font-label text-label-xs tracking-normal text-deep-olive mt-1">Scan</span>
+      </div>
+      <a href="#" class="flex flex-col items-center gap-1 text-on-surface-secondary min-w-0">
+        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+          <polyline points="14 2 14 8 20 8"></polyline>
+        </svg>
+        <span class="font-label text-label-xs tracking-normal truncate max-w-full">Documents</span>
+      </a>
+      <a href="#" class="flex flex-col items-center gap-1 text-on-surface-secondary">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="8" r="4"></circle>
+          <path d="M5 20a7 7 0 0 1 14 0"></path>
+        </svg>
+        <span class="font-label text-label-xs tracking-normal">Profile</span>
+      </a>
+    </nav>
+
+  </div>
+
+
+</body></html>
+
+<!-- 3. Trust Report -->
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Saathi — Trust Report</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#F4F3EE',
+        'surface': '#FFFFFF',
+        'surface-soft': '#EAE7DC',
+        'primary-sage': '#9AA68E',
+        'sage-tint': '#E9F5DA',
+        'on-sage': '#151E0E',
+        'on-sage-tint': '#293322',
+        'deep-olive': '#3E4A3D',
+        'on-deep-olive': '#FFFFFF',
+        'blush': '#EFD3CE',
+        'blush-tint': '#FFEDEA',
+        'on-blush': '#3D2C29',
+        'on-surface': '#2B2F2A',
+        'on-surface-secondary': '#5E5F5B',
+        'on-surface-muted': '#7A7D76',
+        'outline-soft': '#DDDAD0',
+        'safe': '#5E7A5A',
+        'safe-tint': '#E6EFE4',
+        'on-safe-tint': '#1D361C',
+        'check': '#C9A15B',
+        'check-tint': '#FAF1E1',
+        'on-check-tint': '#422C00',
+        'risky': '#B5655F',
+        'risky-tint': '#F9E9E7',
+        'on-risky-tint': '#581C1A',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'score': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'hindi': ['"Noto Sans Devanagari"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-hero': ['40px', { lineHeight: '44px', letterSpacing: '-1.2px', fontWeight: '300' }],
+        'display-hero-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.8px', fontWeight: '300' }],
+        'score-lg': ['44px', { lineHeight: '48px', letterSpacing: '-1px', fontWeight: '600' }],
+        'score-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.8px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'title-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'hindi-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '1.4px', fontWeight: '500' }],
+        'label-xs': ['12px', { lineHeight: '12px', letterSpacing: '1.6px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'press': '120ms',
+        'settle': '280ms',
+      },
+      transitionDelay: {
+        'press': '0ms',
+        'settle': '0ms',
+      },
+      transitionTimingFunction: {
+        'press': 'ease-out',
+        'settle': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-background text-on-surface font-body">
+  <div class="min-h-[884px] max-w-[390px] mx-auto relative pb-2xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Bar -->
+    <header class="sticky top-0 z-20 px-lg pt-md pb-md bg-gradient-to-b from-background via-background/95 to-transparent flex items-center justify-between">
+      <div class="flex flex-col">
+        <span class="font-label text-label-xs uppercase text-on-surface-secondary" data-design-text-token="label-xs">RERA · ALL-INDIA</span>
+        <span class="font-headline font-semibold text-title-md text-deep-olive leading-none mt-xs inline-flex items-baseline" data-design-text-token="title-md">
+          Saathi<span class="inline-block w-1.5 h-1.5 rounded-full bg-primary-sage ml-0.5" aria-hidden="true"></span>
+        </span>
+      </div>
+      <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" class="inline-flex items-center px-md py-xs rounded-full bg-surface-soft text-on-surface font-label text-label-sm tracking-normal">
+        <span data-design-text-token="label-sm">EN | हिं</span>
+      </button>
+    </header>
+
+    <main class="px-lg flex flex-col gap-xl pt-sm pb-2xl">
+
+      <!-- Project Header -->
+      <section class="flex flex-col gap-xs">
+        <span class="font-label text-label-sm uppercase text-on-surface-secondary tabular-nums" data-design-text-token="label-sm">UPRERAPRJ41520</span>
+        <h1 class="font-headline text-headline-lg text-deep-olive" data-design-text-token="headline-lg">ATS Destinaire</h1>
+        <p class="font-body text-body-md text-on-surface-secondary" data-design-text-token="body-md">Verified on UP RERA</p>
+      </section>
+
+      <!-- Large Centred Trust Seal -->
+      <section class="flex flex-col items-center gap-md py-sm">
+        <div class="relative w-44 h-44 flex items-center justify-center">
+          <svg class="w-44 h-44 text-primary-sage" viewBox="0 0 176 176" fill="none" aria-hidden="true">
+            <circle cx="88" cy="88" r="82" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 6"></circle>
+            <circle cx="88" cy="88" r="71" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.4"></circle>
+            <circle cx="88" cy="88" r="64" fill="#FFFFFF"></circle>
+          </svg>
+          <div class="absolute inset-0 flex flex-col items-center justify-center">
+            <div class="flex items-baseline gap-0.5 tabular-nums">
+              <span class="font-score text-score-lg text-deep-olive" data-design-text-token="score-lg">82</span>
+              <span class="font-body text-body-sm text-on-surface-secondary" data-design-text-token="body-sm">/100</span>
+            </div>
+          </div>
+        </div>
+        <span data-component-id="badge-safe" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-safe-tint text-on-safe-tint font-label text-label-sm uppercase">
+          <span class="w-1.5 h-1.5 rounded-full bg-safe"></span>
+          <span data-design-text-token="label-sm">Safe</span>
+        </span>
+      </section>
+
+      <!-- 2x2 Quiet Stat Cards -->
+      <section class="grid grid-cols-2 gap-md">
+        <div class="bg-surface rounded-xl p-lg shadow-[0_12px_32px_-8px_rgba(43,47,42,0.06)] flex flex-col gap-xs">
+          <span class="font-label text-label-sm uppercase text-on-surface-secondary" data-design-text-token="label-sm">RERA STATUS</span>
+          <span class="font-title text-title-md text-deep-olive" data-design-text-token="title-md">Active</span>
+        </div>
+        <div class="bg-surface rounded-xl p-lg shadow-[0_12px_32px_-8px_rgba(43,47,42,0.06)] flex flex-col gap-xs">
+          <span class="font-label text-label-sm uppercase text-on-surface-secondary" data-design-text-token="label-sm">POSSESSION</span>
+          <span class="font-title text-title-md text-deep-olive tabular-nums" data-design-text-token="title-md">Dec 2026</span>
+        </div>
+        <div class="bg-surface rounded-xl p-lg shadow-[0_12px_32px_-8px_rgba(43,47,42,0.06)] flex flex-col gap-xs">
+          <span class="font-label text-label-sm uppercase text-on-surface-secondary" data-design-text-token="label-sm">COMPLAINTS</span>
+          <span class="font-title text-title-md text-deep-olive tabular-nums" data-design-text-token="title-md">2 resolved</span>
+        </div>
+        <div class="bg-surface rounded-xl p-lg shadow-[0_12px_32px_-8px_rgba(43,47,42,0.06)] flex flex-col gap-xs">
+          <span class="font-label text-label-sm uppercase text-on-surface-secondary" data-design-text-token="label-sm">DELAY</span>
+          <span class="font-title text-title-md text-deep-olive tabular-nums" data-design-text-token="title-md">0 months</span>
+        </div>
+      </section>
+
+      <!-- Action & Disclaimer -->
+      <section class="flex flex-col items-center gap-md">
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-sm px-lg py-md rounded-full bg-deep-olive text-on-deep-olive font-body text-body-md shadow-sm">
+          <span data-design-text-token="body-md">Download report</span>
+        </button>
+        <p class="font-body text-body-sm text-on-surface-secondary text-center" data-design-text-token="body-sm">
+          For guidance only. Verify on your state&#39;s RERA portal.
+        </p>
+      </section>
+
+    </main>
+
+    <!-- Floating Frosted Bottom Bar -->
+    <nav aria-label="Primary navigation" class="fixed bottom-4 left-lg right-lg max-w-[342px] mx-auto bg-background/85 backdrop-blur-md rounded-xl px-sm py-sm shadow-[0_12px_32px_-8px_rgba(43,47,42,0.12)] grid grid-cols-5 items-center z-30">
+      <a href="#" class="flex flex-col items-center gap-1 text-on-surface-secondary">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path>
+        </svg>
+        <span class="font-label text-label-xs tracking-normal">Home</span>
+      </a>
+      <a href="#" class="flex flex-col items-center gap-1 text-deep-olive">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="20" y1="20" x2="16" y2="16"></line>
+        </svg>
+        <span class="font-label text-label-xs tracking-normal">Check</span>
+      </a>
+      <div class="flex flex-col items-center -mt-7">
+        <button type="button" aria-label="Scan" class="w-12 h-12 rounded-full bg-deep-olive text-on-deep-olive flex items-center justify-center shadow-lg">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 7V5a1 1 0 0 1 1-1h2"></path><path d="M17 4h2a1 1 0 0 1 1 1v2"></path>
+            <path d="M20 17v2a1 1 0 0 1-1 1h-2"></path><path d="M7 20H5a1 1 0 0 1-1-1v-2"></path>
+            <line x1="7" y1="12" x2="17" y2="12"></line>
+          </svg>
+        </button>
+        <span class="font-label text-label-xs tracking-normal text-deep-olive mt-1">Scan</span>
+      </div>
+      <a href="#" class="flex flex-col items-center gap-1 text-on-surface-secondary min-w-0">
+        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+          <polyline points="14 2 14 8 20 8"></polyline>
+        </svg>
+        <span class="font-label text-label-xs tracking-normal truncate max-w-full">Documents</span>
+      </a>
+      <a href="#" class="flex flex-col items-center gap-1 text-on-surface-secondary">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="8" r="4"></circle>
+          <path d="M5 20a7 7 0 0 1 14 0"></path>
+        </svg>
+        <span class="font-label text-label-xs tracking-normal">Profile</span>
+      </a>
+    </nav>
+
+  </div>
+
+
+</body></html>
+
+<!-- 4. Talk to Saathi -->
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Saathi — Talk to Saathi</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#F4F3EE',
+        'surface': '#FFFFFF',
+        'surface-soft': '#EAE7DC',
+        'primary-sage': '#9AA68E',
+        'sage-tint': '#E9F5DA',
+        'on-sage': '#151E0E',
+        'on-sage-tint': '#293322',
+        'deep-olive': '#3E4A3D',
+        'on-deep-olive': '#FFFFFF',
+        'blush': '#EFD3CE',
+        'blush-tint': '#FFEDEA',
+        'on-blush': '#3D2C29',
+        'on-surface': '#2B2F2A',
+        'on-surface-secondary': '#5E5F5B',
+        'on-surface-muted': '#7A7D76',
+        'outline-soft': '#DDDAD0',
+        'safe': '#5E7A5A',
+        'safe-tint': '#E6EFE4',
+        'on-safe-tint': '#1D361C',
+        'check': '#C9A15B',
+        'check-tint': '#FAF1E1',
+        'on-check-tint': '#422C00',
+        'risky': '#B5655F',
+        'risky-tint': '#F9E9E7',
+        'on-risky-tint': '#581C1A',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'score': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'hindi': ['"Noto Sans Devanagari"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-hero': ['40px', { lineHeight: '44px', letterSpacing: '-1.2px', fontWeight: '300' }],
+        'display-hero-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.8px', fontWeight: '300' }],
+        'score-lg': ['44px', { lineHeight: '48px', letterSpacing: '-1px', fontWeight: '600' }],
+        'score-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.8px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'title-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'hindi-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '1.4px', fontWeight: '500' }],
+        'label-xs': ['12px', { lineHeight: '12px', letterSpacing: '1.6px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'press': '120ms',
+        'settle': '280ms',
+      },
+      transitionDelay: {
+        'press': '0ms',
+        'settle': '0ms',
+      },
+      transitionTimingFunction: {
+        'press': 'ease-out',
+        'settle': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-background text-on-surface font-body">
+  <div class="min-h-[884px] max-w-[390px] mx-auto relative flex flex-col justify-between pb-2xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Bar -->
+    <header class="sticky top-0 z-20 px-lg pt-md pb-md bg-gradient-to-b from-background via-background/95 to-transparent flex items-center justify-between">
+      <div class="flex flex-col">
+        <span class="font-label text-label-xs uppercase text-on-surface-secondary" data-design-text-token="label-xs">RERA · ALL-INDIA</span>
+        <span class="font-headline font-semibold text-title-md text-deep-olive leading-none mt-xs inline-flex items-baseline" data-design-text-token="title-md">
+          Saathi<span class="inline-block w-1.5 h-1.5 rounded-full bg-primary-sage ml-0.5" aria-hidden="true"></span>
+        </span>
+      </div>
+      <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" class="inline-flex items-center px-md py-xs rounded-full bg-surface-soft text-on-surface font-label text-label-sm tracking-normal">
+        <span data-design-text-token="label-sm">EN | हिं</span>
+      </button>
+    </header>
+
+    <main class="px-lg flex flex-col gap-xl flex-1 justify-center pb-2xl">
+
+      <!-- Calm Voice Skyline Visual -->
+      <section class="flex flex-col items-center gap-lg pt-lg">
+        <div class="flex items-end justify-center gap-2 h-28" aria-hidden="true">
+          <span class="w-2.5 h-8 rounded-full bg-primary-sage opacity-50"></span>
+          <span class="w-2.5 h-14 rounded-full bg-primary-sage opacity-75"></span>
+          <span class="w-2.5 h-24 rounded-full bg-primary-sage"></span>
+          <span class="w-2.5 h-16 rounded-full bg-blush"></span>
+          <span class="w-2.5 h-28 rounded-full bg-primary-sage"></span>
+          <span class="w-2.5 h-20 rounded-full bg-primary-sage opacity-80"></span>
+          <span class="w-2.5 h-12 rounded-full bg-primary-sage opacity-60"></span>
+          <span class="w-2.5 h-7 rounded-full bg-primary-sage opacity-40"></span>
+        </div>
+        <span class="font-label text-label-sm uppercase text-on-surface-secondary" data-design-text-token="label-sm">LISTENING · HINDI &amp; ENGLISH</span>
+      </section>
+
+      <!-- Conversation Cards -->
+      <section class="flex flex-col gap-md">
+        <div class="bg-surface rounded-xl p-lg shadow-[0_12px_32px_-8px_rgba(43,47,42,0.06)] self-end max-w-[88%]">
+          <p class="font-hindi text-hindi-md text-on-surface" data-design-text-token="hindi-md">क्या इस प्रोजेक्ट में कोई देरी है?</p>
+        </div>
+        <div class="bg-surface-soft rounded-xl p-lg self-start max-w-[92%]">
+          <p class="font-body text-body-md text-on-surface" data-design-text-token="body-md">
+            No reported delay. UP RERA shows Dec 2026 possession on schedule, with 2 past complaints resolved.
+          </p>
+        </div>
+      </section>
+
+      <!-- Frosted Input Field -->
+      <section>
+        <div class="bg-surface/85 backdrop-blur-md rounded-full px-lg py-md shadow-[0_12px_32px_-8px_rgba(43,47,42,0.06)] flex items-center justify-between gap-md">
+          <input type="text" placeholder="Ask anything in Hindi or English…" aria-label="Ask anything in Hindi or English" class="w-full bg-transparent border-0 p-0 font-body text-body-sm text-on-surface placeholder:text-on-surface-secondary focus:ring-0">
+          <button type="button" aria-label="Send message" class="text-deep-olive shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Floating Frosted Bottom Bar -->
+    <nav aria-label="Primary navigation" class="fixed bottom-4 left-lg right-lg max-w-[342px] mx-auto bg-background/85 backdrop-blur-md rounded-xl px-sm py-sm shadow-[0_12px_32px_-8px_rgba(43,47,42,0.12)] grid grid-cols-5 items-center z-30">
+      <a href="#" class="flex flex-col items-center gap-1 text-on-surface-secondary">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path>
+        </svg>
+        <span class="font-label text-label-xs tracking-normal">Home</span>
+      </a>
+      <a href="#" class="flex flex-col items-center gap-1 text-on-surface-secondary">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="20" y1="20" x2="16" y2="16"></line>
+        </svg>
+        <span class="font-label text-label-xs tracking-normal">Check</span>
+      </a>
+      <div class="flex flex-col items-center -mt-7">
+        <button type="button" aria-label="Scan" class="w-12 h-12 rounded-full bg-deep-olive text-on-deep-olive flex items-center justify-center shadow-lg">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 7V5a1 1 0 0 1 1-1h2"></path><path d="M17 4h2a1 1 0 0 1 1 1v2"></path>
+            <path d="M20 17v2a1 1 0 0 1-1 1h-2"></path><path d="M7 20H5a1 1 0 0 1-1-1v-2"></path>
+            <line x1="7" y1="12" x2="17" y2="12"></line>
+          </svg>
+        </button>
+        <span class="font-label text-label-xs tracking-normal text-deep-olive mt-1">Scan</span>
+      </div>
+      <a href="#" class="flex flex-col items-center gap-1 text-on-surface-secondary min-w-0">
+        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+          <polyline points="14 2 14 8 20 8"></polyline>
+        </svg>
+        <span class="font-label text-label-xs tracking-normal truncate max-w-full">Documents</span>
+      </a>
+      <a href="#" class="flex flex-col items-center gap-1 text-on-surface-secondary">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="8" r="4"></circle>
+          <path d="M5 20a7 7 0 0 1 14 0"></path>
+        </svg>
+        <span class="font-label text-label-xs tracking-normal">Profile</span>
+      </a>
+    </nav>
+
+  </div>
+
+
+</body></html>
+
+<!-- 5. Read my Agreement -->
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Saathi — Read my Agreement</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#F4F3EE',
+        'surface': '#FFFFFF',
+        'surface-soft': '#EAE7DC',
+        'primary-sage': '#9AA68E',
+        'sage-tint': '#E9F5DA',
+        'on-sage': '#151E0E',
+        'on-sage-tint': '#293322',
+        'deep-olive': '#3E4A3D',
+        'on-deep-olive': '#FFFFFF',
+        'blush': '#EFD3CE',
+        'blush-tint': '#FFEDEA',
+        'on-blush': '#3D2C29',
+        'on-surface': '#2B2F2A',
+        'on-surface-secondary': '#5E5F5B',
+        'on-surface-muted': '#7A7D76',
+        'outline-soft': '#DDDAD0',
+        'safe': '#5E7A5A',
+        'safe-tint': '#E6EFE4',
+        'on-safe-tint': '#1D361C',
+        'check': '#C9A15B',
+        'check-tint': '#FAF1E1',
+        'on-check-tint': '#422C00',
+        'risky': '#B5655F',
+        'risky-tint': '#F9E9E7',
+        'on-risky-tint': '#581C1A',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'score': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'hindi': ['"Noto Sans Devanagari"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-hero': ['40px', { lineHeight: '44px', letterSpacing: '-1.2px', fontWeight: '300' }],
+        'display-hero-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.8px', fontWeight: '300' }],
+        'score-lg': ['44px', { lineHeight: '48px', letterSpacing: '-1px', fontWeight: '600' }],
+        'score-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.8px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'title-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'hindi-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '1.4px', fontWeight: '500' }],
+        'label-xs': ['12px', { lineHeight: '12px', letterSpacing: '1.6px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'press': '120ms',
+        'settle': '280ms',
+      },
+      transitionDelay: {
+        'press': '0ms',
+        'settle': '0ms',
+      },
+      transitionTimingFunction: {
+        'press': 'ease-out',
+        'settle': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-background text-on-surface font-body">
+  <div class="min-h-[884px] max-w-[390px] mx-auto relative pb-2xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Bar -->
+    <header class="sticky top-0 z-20 px-lg pt-md pb-md bg-gradient-to-b from-background via-background/95 to-transparent flex items-center justify-between">
+      <div class="flex flex-col">
+        <span class="font-label text-label-xs uppercase text-on-surface-secondary" data-design-text-token="label-xs">RERA · ALL-INDIA</span>
+        <span class="font-headline font-semibold text-title-md text-deep-olive leading-none mt-xs inline-flex items-baseline" data-design-text-token="title-md">
+          Saathi<span class="inline-block w-1.5 h-1.5 rounded-full bg-primary-sage ml-0.5" aria-hidden="true"></span>
+        </span>
+      </div>
+      <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" class="inline-flex items-center px-md py-xs rounded-full bg-surface-soft text-on-surface font-label text-label-sm tracking-normal">
+        <span data-design-text-token="label-sm">EN | हिं</span>
+      </button>
+    </header>
+
+    <main class="px-lg flex flex-col gap-xl pt-sm pb-2xl">
+
+      <!-- Page Title -->
+      <section class="flex flex-col gap-md">
+        <h1 class="font-headline text-headline-lg text-deep-olive" data-design-text-token="headline-lg">Read my Agreement</h1>
+
+        <!-- Stamp Paper Upload Area -->
+        <button type="button" class="relative overflow-hidden bg-surface-soft rounded-xl border border-dashed border-primary-sage p-xl flex flex-col items-center justify-center gap-md text-center w-full">
+          <!-- Faint Seal Watermark -->
+          <svg class="w-24 h-24 text-deep-olive opacity-[0.06] absolute pointer-events-none" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <circle cx="50" cy="50" r="42" stroke-dasharray="3 4"></circle>
+            <circle cx="50" cy="50" r="30"></circle>
+            <path d="M38 50l8 8 16-16"></path>
+          </svg>
+          <svg class="w-7 h-7 text-deep-olive relative z-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="17 8 12 3 7 8"></polyline>
+            <line x1="12" y1="3" x2="12" y2="15"></line>
+          </svg>
+          <span class="font-body text-body-md text-deep-olive relative z-10" data-design-text-token="body-md">Upload photo or PDF</span>
+        </button>
+      </section>
+
+      <!-- Flagged Clauses (Paper Cards) -->
+      <section class="flex flex-col gap-md">
+        <span class="font-label text-label-sm uppercase text-on-surface-secondary" data-design-text-token="label-sm">FLAGGED CLAUSES</span>
+
+        <div class="flex flex-col gap-md">
+          <!-- Paper Card 1: Risky -->
+          <article data-component-id="card-paper" data-component-type="card" data-component-variant="elevated" class="bg-surface rounded-xl overflow-hidden shadow-[0_12px_32px_-8px_rgba(43,47,42,0.06)]">
+            <div class="h-1 w-full bg-risky"></div>
+            <div class="p-lg flex flex-col gap-sm">
+              <span class="inline-flex self-start items-center gap-xs px-md py-xs rounded-full bg-risky-tint text-on-risky-tint font-label text-label-sm uppercase" data-design-text-token="label-sm">
+                <span class="w-1.5 h-1.5 rounded-full bg-risky"></span>Risky
+              </span>
+              <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">20% cancellation forfeiture</p>
+              <span class="font-label text-label-sm uppercase text-on-surface-secondary" data-design-text-token="label-sm">Clause 11.2 · Page 9</span>
+            </div>
+          </article>
+
+          <!-- Paper Card 2: Check -->
+          <article data-component-id="card-paper" data-component-type="card" data-component-variant="elevated" class="bg-surface rounded-xl overflow-hidden shadow-[0_12px_32px_-8px_rgba(43,47,42,0.06)]">
+            <div class="h-1 w-full bg-check"></div>
+            <div class="p-lg flex flex-col gap-sm">
+              <span class="inline-flex self-start items-center gap-xs px-md py-xs rounded-full bg-check-tint text-on-check-tint font-label text-label-sm uppercase" data-design-text-token="label-sm">
+                <span class="w-1.5 h-1.5 rounded-full bg-check"></span>Check
+              </span>
+              <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Super area may vary up to 8%</p>
+              <span class="font-label text-label-sm uppercase text-on-surface-secondary" data-design-text-token="label-sm">Clause 7.1 · Page 6</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Floating Frosted Bottom Bar -->
+    <nav aria-label="Primary navigation" class="fixed bottom-4 left-lg right-lg max-w-[342px] mx-auto bg-background/85 backdrop-blur-md rounded-xl px-sm py-sm shadow-[0_12px_32px_-8px_rgba(43,47,42,0.12)] grid grid-cols-5 items-center z-30">
+      <a href="#" class="flex flex-col items-center gap-1 text-on-surface-secondary">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path>
+        </svg>
+        <span class="font-label text-label-xs tracking-normal">Home</span>
+      </a>
+      <a href="#" class="flex flex-col items-center gap-1 text-on-surface-secondary">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="20" y1="20" x2="16" y2="16"></line>
+        </svg>
+        <span class="font-label text-label-xs tracking-normal">Check</span>
+      </a>
+      <div class="flex flex-col items-center -mt-7">
+        <button type="button" aria-label="Scan" class="w-12 h-12 rounded-full bg-deep-olive text-on-deep-olive flex items-center justify-center shadow-lg">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 7V5a1 1 0 0 1 1-1h2"></path><path d="M17 4h2a1 1 0 0 1 1 1v2"></path>
+            <path d="M20 17v2a1 1 0 0 1-1 1h-2"></path><path d="M7 20H5a1 1 0 0 1-1-1v-2"></path>
+            <line x1="7" y1="12" x2="17" y2="12"></line>
+          </svg>
+        </button>
+        <span class="font-label text-label-xs tracking-normal text-deep-olive mt-1">Scan</span>
+      </div>
+      <a href="#" class="flex flex-col items-center gap-1 text-deep-olive min-w-0">
+        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+          <polyline points="14 2 14 8 20 8"></polyline>
+        </svg>
+        <span class="font-label text-label-xs tracking-normal truncate max-w-full">Documents</span>
+      </a>
+      <a href="#" class="flex flex-col items-center gap-1 text-on-surface-secondary">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="8" r="4"></circle>
+          <path d="M5 20a7 7 0 0 1 14 0"></path>
+        </svg>
+        <span class="font-label text-label-xs tracking-normal">Profile</span>
+      </a>
+    </nav>
+
+  </div>
+
+
+</body></html>
+
+<!-- 6. Check a Plot -->
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Saathi — Check a Plot</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#F4F3EE',
+        'surface': '#FFFFFF',
+        'surface-soft': '#EAE7DC',
+        'primary-sage': '#9AA68E',
+        'sage-tint': '#E9F5DA',
+        'on-sage': '#151E0E',
+        'on-sage-tint': '#293322',
+        'deep-olive': '#3E4A3D',
+        'on-deep-olive': '#FFFFFF',
+        'blush': '#EFD3CE',
+        'blush-tint': '#FFEDEA',
+        'on-blush': '#3D2C29',
+        'on-surface': '#2B2F2A',
+        'on-surface-secondary': '#5E5F5B',
+        'on-surface-muted': '#7A7D76',
+        'outline-soft': '#DDDAD0',
+        'safe': '#5E7A5A',
+        'safe-tint': '#E6EFE4',
+        'on-safe-tint': '#1D361C',
+        'check': '#C9A15B',
+        'check-tint': '#FAF1E1',
+        'on-check-tint': '#422C00',
+        'risky': '#B5655F',
+        'risky-tint': '#F9E9E7',
+        'on-risky-tint': '#581C1A',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'score': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'hindi': ['"Noto Sans Devanagari"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-hero': ['40px', { lineHeight: '44px', letterSpacing: '-1.2px', fontWeight: '300' }],
+        'display-hero-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.8px', fontWeight: '300' }],
+        'score-lg': ['44px', { lineHeight: '48px', letterSpacing: '-1px', fontWeight: '600' }],
+        'score-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.8px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'title-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'hindi-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '1.4px', fontWeight: '500' }],
+        'label-xs': ['12px', { lineHeight: '12px', letterSpacing: '1.6px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'press': '120ms',
+        'settle': '280ms',
+      },
+      transitionDelay: {
+        'press': '0ms',
+        'settle': '0ms',
+      },
+      transitionTimingFunction: {
+        'press': 'ease-out',
+        'settle': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-background text-on-surface font-body">
+  <div class="min-h-[884px] max-w-[390px] mx-auto relative pb-2xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Bar -->
+    <header class="sticky top-0 z-20 px-lg pt-md pb-md bg-gradient-to-b from-background via-background/95 to-transparent flex items-center justify-between">
+      <div class="flex flex-col">
+        <span class="font-label text-label-xs uppercase text-on-surface-secondary" data-design-text-token="label-xs">RERA · ALL-INDIA</span>
+        <span class="font-headline font-semibold text-title-md text-deep-olive leading-none mt-xs inline-flex items-baseline" data-design-text-token="title-md">
+          Saathi<span class="inline-block w-1.5 h-1.5 rounded-full bg-primary-sage ml-0.5" aria-hidden="true"></span>
+        </span>
+      </div>
+      <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" class="inline-flex items-center px-md py-xs rounded-full bg-surface-soft text-on-surface font-label text-label-sm tracking-normal">
+        <span data-design-text-token="label-sm">EN | हिं</span>
+      </button>
+    </header>
+
+    <main class="px-lg flex flex-col gap-xl pt-sm pb-2xl">
+
+      <!-- Title, Address Field & Location Button -->
+      <section class="flex flex-col gap-md">
+        <h1 class="font-headline text-headline-lg text-deep-olive" data-design-text-token="headline-lg">Check a Plot</h1>
+
+        <div class="bg-surface-soft rounded-xl px-lg py-md">
+          <input type="text" placeholder="Village, Khasra no. or locality" aria-label="Village, Khasra no. or locality" class="w-full bg-transparent border-0 p-0 font-body text-body-md text-on-surface placeholder:text-on-surface-secondary focus:ring-0">
+        </div>
+
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-sm px-lg py-md rounded-full bg-deep-olive text-on-deep-olive font-body text-body-md shadow-sm">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M12 2v3"></path><path d="M12 19v3"></path>
+            <path d="M2 12h3"></path><path d="M19 12h3"></path>
+          </svg>
+          <span data-design-text-token="body-md">Use my location</span>
+        </button>
+      </section>
+
+      <!-- Desaturated Map Card with Olive Pin & Sage Plot Area -->
+      <section class="bg-surface rounded-xl overflow-hidden shadow-[0_12px_32px_-8px_rgba(43,47,42,0.06)] relative h-52 flex items-center justify-center">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDaXs2s9RYSo9qf0NCF3Cql7a7D9Q6OCfFpiLPBkVzVzgQaq9ECvFFmX7pN3aJsHyF8jTBgNrJEq2dkOUpGC4tvvHaTVlz84QNLWzBFaNA9IC3DVV3yNFP6hawpQ139D3K2w7mPSozVBsBmOJv1bO5xdy86qrQSFaBMwxa7H58iTSiMh3fykTkp23tlVkLYoSID1dV11Y7Xj-CcUwgc22EEJFU6RxPCsbdtXinjToHsKSkO9Ciw-qQ" alt="Street map of Sector 67A, Gurugram" class="w-full h-full object-cover">
+        <div class="absolute flex items-center justify-center pointer-events-none">
+          <div class="w-24 h-24 rounded-full bg-primary-sage/25 border border-primary-sage flex items-center justify-center">
+            <div class="w-9 h-9 rounded-full bg-deep-olive text-on-deep-olive flex items-center justify-center shadow-md">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <span class="absolute bottom-2 right-2 px-sm py-xs rounded-sm bg-background/85 backdrop-blur-sm font-label text-label-xs tracking-normal text-on-surface-secondary" data-design-text-token="label-xs">
+          © OpenStreetMap
+        </span>
+      </section>
+
+      <!-- Clean Checklist with Round Sage Ticks -->
+      <section class="bg-surface rounded-xl p-lg shadow-[0_12px_32px_-8px_rgba(43,47,42,0.06)] flex flex-col gap-md">
+        <div class="flex items-center gap-md">
+          <span class="w-6 h-6 rounded-full bg-sage-tint text-on-sage-tint flex items-center justify-center shrink-0">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </span>
+          <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Khatauni</span>
+        </div>
+
+        <div class="flex items-center gap-md">
+          <span class="w-6 h-6 rounded-full bg-sage-tint text-on-sage-tint flex items-center justify-center shrink-0">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </span>
+          <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Khasra</span>
+        </div>
+
+        <div class="flex items-center gap-md">
+          <span class="w-6 h-6 rounded-full bg-sage-tint text-on-sage-tint flex items-center justify-center shrink-0">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </span>
+          <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Approved layout map</span>
+        </div>
+
+        <div class="flex items-center gap-md">
+          <span class="w-6 h-6 rounded-full bg-sage-tint text-on-sage-tint flex items-center justify-center shrink-0">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </span>
+          <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Mutation (dakhil-kharij)</span>
+        </div>
+      </section>
+
+      <p class="font-body text-body-sm text-on-surface-secondary text-center" data-design-text-token="body-sm">
+        For guidance only. This does not verify ownership.
+      </p>
+
+    </main>
+
+    <!-- Floating Frosted Bottom Bar -->
+    <nav aria-label="Primary navigation" class="fixed bottom-4 left-lg right-lg max-w-[342px] mx-auto bg-background/85 backdrop-blur-md rounded-xl px-sm py-sm shadow-[0_12px_32px_-8px_rgba(43,47,42,0.12)] grid grid-cols-5 items-center z-30">
+      <a href="#" class="flex flex-col items-center gap-1 text-on-surface-secondary">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path>
+        </svg>
+        <span class="font-label text-label-xs tracking-normal">Home</span>
+      </a>
+      <a href="#" class="flex flex-col items-center gap-1 text-deep-olive">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="20" y1="20" x2="16" y2="16"></line>
+        </svg>
+        <span class="font-label text-label-xs tracking-normal">Check</span>
+      </a>
+      <div class="flex flex-col items-center -mt-7">
+        <button type="button" aria-label="Scan" class="w-12 h-12 rounded-full bg-deep-olive text-on-deep-olive flex items-center justify-center shadow-lg">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 7V5a1 1 0 0 1 1-1h2"></path><path d="M17 4h2a1 1 0 0 1 1 1v2"></path>
+            <path d="M20 17v2a1 1 0 0 1-1 1h-2"></path><path d="M7 20H5a1 1 0 0 1-1-1v-2"></path>
+            <line x1="7" y1="12" x2="17" y2="12"></line>
+          </svg>
+        </button>
+        <span class="font-label text-label-xs tracking-normal text-deep-olive mt-1">Scan</span>
+      </div>
+      <a href="#" class="flex flex-col items-center gap-1 text-on-surface-secondary min-w-0">
+        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+          <polyline points="14 2 14 8 20 8"></polyline>
+        </svg>
+        <span class="font-label text-label-xs tracking-normal truncate max-w-full">Documents</span>
+      </a>
+      <a href="#" class="flex flex-col items-center gap-1 text-on-surface-secondary">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="8" r="4"></circle>
+          <path d="M5 20a7 7 0 0 1 14 0"></path>
+        </svg>
+        <span class="font-label text-label-xs tracking-normal">Profile</span>
+      </a>
+    </nav>
+
+  </div>
+
+
+</body></html>
+
+<!-- 7. Profile -->
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Saathi — Profile</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#F4F3EE',
+        'surface': '#FFFFFF',
+        'surface-soft': '#EAE7DC',
+        'primary-sage': '#9AA68E',
+        'sage-tint': '#E9F5DA',
+        'on-sage': '#151E0E',
+        'on-sage-tint': '#293322',
+        'deep-olive': '#3E4A3D',
+        'on-deep-olive': '#FFFFFF',
+        'blush': '#EFD3CE',
+        'blush-tint': '#FFEDEA',
+        'on-blush': '#3D2C29',
+        'on-surface': '#2B2F2A',
+        'on-surface-secondary': '#5E5F5B',
+        'on-surface-muted': '#7A7D76',
+        'outline-soft': '#DDDAD0',
+        'safe': '#5E7A5A',
+        'safe-tint': '#E6EFE4',
+        'on-safe-tint': '#1D361C',
+        'check': '#C9A15B',
+        'check-tint': '#FAF1E1',
+        'on-check-tint': '#422C00',
+        'risky': '#B5655F',
+        'risky-tint': '#F9E9E7',
+        'on-risky-tint': '#581C1A',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'score': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'hindi': ['"Noto Sans Devanagari"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-hero': ['40px', { lineHeight: '44px', letterSpacing: '-1.2px', fontWeight: '300' }],
+        'display-hero-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.8px', fontWeight: '300' }],
+        'score-lg': ['44px', { lineHeight: '48px', letterSpacing: '-1px', fontWeight: '600' }],
+        'score-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.8px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'title-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'hindi-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '1.4px', fontWeight: '500' }],
+        'label-xs': ['12px', { lineHeight: '12px', letterSpacing: '1.6px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'press': '120ms',
+        'settle': '280ms',
+      },
+      transitionDelay: {
+        'press': '0ms',
+        'settle': '0ms',
+      },
+      transitionTimingFunction: {
+        'press': 'ease-out',
+        'settle': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-background text-on-surface font-body">
+  <div class="min-h-[884px] max-w-[390px] mx-auto relative pb-2xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Bar (no background, soft fade) -->
+    <header class="sticky top-0 z-20 px-lg pt-md pb-md bg-gradient-to-b from-background via-background/95 to-transparent flex items-center justify-between">
+      <div class="flex flex-col">
+        <span class="font-label text-label-xs uppercase text-on-surface-secondary" data-design-text-token="label-xs">RERA · ALL-INDIA</span>
+        <span class="font-headline font-semibold text-title-md text-deep-olive leading-none mt-xs inline-flex items-baseline" data-design-text-token="title-md">
+          Saathi<span class="inline-block w-1.5 h-1.5 rounded-full bg-primary-sage ml-0.5" aria-hidden="true"></span>
+        </span>
+      </div>
+      <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" class="inline-flex items-center px-md py-xs rounded-full bg-surface-soft text-on-surface font-label text-label-sm tracking-normal">
+        <span data-design-text-token="label-sm">EN | हिं</span>
+      </button>
+    </header>
+
+    <main class="px-lg flex flex-col gap-xl pt-sm pb-2xl">
+
+      <!-- Page Title & Identity Card -->
+      <section class="flex flex-col gap-md">
+        <h1 class="font-headline text-headline-lg text-deep-olive" data-design-text-token="headline-lg">Profile</h1>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface rounded-xl p-lg shadow-[0_12px_32px_-8px_rgba(43,47,42,0.06)] flex items-center gap-md">
+          <div class="w-16 h-16 rounded-full bg-sage-tint text-on-sage-tint flex items-center justify-center shrink-0">
+            <span class="font-title text-title-md text-on-sage-tint" data-design-text-token="title-md">AR</span>
+          </div>
+          <div class="flex flex-col items-start gap-xs">
+            <h2 class="font-title text-title-md text-deep-olive" data-design-text-token="title-md">Abhishek</h2>
+            <p class="font-body text-body-sm text-on-surface-secondary" data-design-text-token="body-sm">Greater Noida · Uttar Pradesh</p>
+            <span class="inline-flex items-center px-md py-xs rounded-full bg-sage-tint text-on-sage-tint font-label text-label-sm tracking-normal mt-xs tabular-nums" data-design-text-token="label-sm">12 checks done</span>
+          </div>
+        </article>
+      </section>
+
+      <!-- MY ACTIVITY -->
+      <section class="flex flex-col gap-md">
+        <span class="font-label text-label-sm uppercase text-on-surface-secondary" data-design-text-token="label-sm">MY ACTIVITY</span>
+        <div class="bg-surface rounded-xl shadow-[0_12px_32px_-8px_rgba(43,47,42,0.06)] divide-y divide-outline-soft/50">
+          <a href="#" class="px-lg py-md flex items-center justify-between gap-md">
+            <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Saved projects</span>
+            <div class="flex items-center gap-sm text-on-surface-secondary">
+              <span class="font-body text-body-sm tabular-nums" data-design-text-token="body-sm">3</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 18l6-6-6-6"></path>
+              </svg>
+            </div>
+          </a>
+          <a href="#" class="px-lg py-md flex items-center justify-between gap-md">
+            <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">My agreements</span>
+            <div class="flex items-center gap-sm text-on-surface-secondary">
+              <span class="font-body text-body-sm tabular-nums" data-design-text-token="body-sm">2</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 18l6-6-6-6"></path>
+              </svg>
+            </div>
+          </a>
+          <a href="#" class="px-lg py-md flex items-center justify-between gap-md">
+            <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Plot checks</span>
+            <div class="flex items-center gap-sm text-on-surface-secondary">
+              <span class="font-body text-body-sm tabular-nums" data-design-text-token="body-sm">1</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 18l6-6-6-6"></path>
+              </svg>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- PREFERENCES -->
+      <section class="flex flex-col gap-md">
+        <span class="font-label text-label-sm uppercase text-on-surface-secondary" data-design-text-token="label-sm">PREFERENCES</span>
+        <div class="bg-surface rounded-xl shadow-[0_12px_32px_-8px_rgba(43,47,42,0.06)] divide-y divide-outline-soft/50">
+          <a href="#" class="px-lg py-md flex items-center justify-between gap-md">
+            <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Language</span>
+            <div class="flex items-center gap-sm text-on-surface-secondary">
+              <span class="font-body text-body-sm" data-design-text-token="body-sm">English | हिंदी</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 18l6-6-6-6"></path>
+              </svg>
+            </div>
+          </a>
+          <a href="#" class="px-lg py-md flex items-center justify-between gap-md">
+            <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Home state</span>
+            <div class="flex items-center gap-sm text-on-surface-secondary">
+              <span class="font-body text-body-sm" data-design-text-token="body-sm">Uttar Pradesh</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 18l6-6-6-6"></path>
+              </svg>
+            </div>
+          </a>
+          <a href="#" class="px-lg py-md flex items-center justify-between gap-md">
+            <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Notifications</span>
+            <svg class="w-4 h-4 text-on-surface-secondary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 18l6-6-6-6"></path>
+            </svg>
+          </a>
+        </div>
+      </section>
+
+      <!-- PRIVACY & HELP -->
+      <section class="flex flex-col gap-md">
+        <span class="font-label text-label-sm uppercase text-on-surface-secondary" data-design-text-token="label-sm">PRIVACY &amp; HELP</span>
+        <div class="bg-surface rounded-xl shadow-[0_12px_32px_-8px_rgba(43,47,42,0.06)] divide-y divide-outline-soft/50">
+          <a href="#" class="px-lg py-md flex items-center justify-between gap-md">
+            <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Privacy</span>
+            <svg class="w-4 h-4 text-on-surface-secondary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 18l6-6-6-6"></path>
+            </svg>
+          </a>
+          <a href="#" class="px-lg py-md flex items-center justify-between gap-md">
+            <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">How Saathi checks</span>
+            <svg class="w-4 h-4 text-on-surface-secondary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 18l6-6-6-6"></path>
+            </svg>
+          </a>
+          <a href="#" class="px-lg py-md flex items-center justify-between gap-md">
+            <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Help &amp; support</span>
+            <svg class="w-4 h-4 text-on-surface-secondary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 18l6-6-6-6"></path>
+            </svg>
+          </a>
+        </div>
+      </section>
+
+      <!-- Soft Blush Notice Card -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-blush rounded-xl p-lg">
+        <p class="font-body text-body-sm text-on-blush text-pretty" data-design-text-token="body-sm">
+          Saathi gives guidance only. Always verify on your state&#39;s official RERA portal.
+        </p>
+      </article>
+
+      <!-- Sign out & Version -->
+      <section class="flex flex-col items-center gap-md">
+        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full inline-flex items-center justify-center px-lg py-md rounded-full bg-surface-soft text-on-surface font-body text-body-md">
+          <span data-design-text-token="body-md">Sign out</span>
+        </button>
+        <span class="font-label text-label-xs text-on-surface-secondary tracking-normal" data-design-text-token="label-xs">Saathi v1.0</span>
+      </section>
+
+    </main>
+
+    <!-- Floating Frosted Bottom Bar (Profile Active) -->
+    <nav aria-label="Primary navigation" class="fixed bottom-4 left-lg right-lg max-w-[342px] mx-auto bg-background/85 backdrop-blur-md rounded-xl px-sm py-sm shadow-[0_12px_32px_-8px_rgba(43,47,42,0.12)] grid grid-cols-5 items-center z-30">
+      <a href="#" class="flex flex-col items-center gap-1 text-on-surface-secondary">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path>
+        </svg>
+        <span class="font-label text-label-xs tracking-normal">Home</span>
+      </a>
+      <a href="#" class="flex flex-col items-center gap-1 text-on-surface-secondary">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="20" y1="20" x2="16" y2="16"></line>
+        </svg>
+        <span class="font-label text-label-xs tracking-normal">Check</span>
+      </a>
+      <div class="flex flex-col items-center -mt-7">
+        <button type="button" aria-label="Scan" class="w-12 h-12 rounded-full bg-deep-olive text-on-deep-olive flex items-center justify-center shadow-lg">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 7V5a1 1 0 0 1 1-1h2"></path><path d="M17 4h2a1 1 0 0 1 1 1v2"></path>
+            <path d="M20 17v2a1 1 0 0 1-1 1h-2"></path><path d="M7 20H5a1 1 0 0 1-1-1v-2"></path>
+            <line x1="7" y1="12" x2="17" y2="12"></line>
+          </svg>
+        </button>
+        <span class="font-label text-label-xs tracking-normal text-deep-olive mt-1">Scan</span>
+      </div>
+      <a href="#" class="flex flex-col items-center gap-1 text-on-surface-secondary min-w-0">
+        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+          <polyline points="14 2 14 8 20 8"></polyline>
+        </svg>
+        <span class="font-label text-label-xs tracking-normal truncate max-w-full">Documents</span>
+      </a>
+      <a href="#" class="flex flex-col items-center gap-1 text-deep-olive">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="8" r="4"></circle>
+          <path d="M5 20a7 7 0 0 1 14 0"></path>
+        </svg>
+        <span class="font-label text-label-xs tracking-normal">Profile</span>
+      </a>
+    </nav>
+
+  </div>
+
+
+</body></html>
+
+<!-- 8. Documents -->
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Saathi — Documents</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#F4F3EE',
+        'surface': '#FFFFFF',
+        'surface-soft': '#EAE7DC',
+        'primary-sage': '#9AA68E',
+        'sage-tint': '#E9F5DA',
+        'on-sage': '#151E0E',
+        'on-sage-tint': '#293322',
+        'deep-olive': '#3E4A3D',
+        'on-deep-olive': '#FFFFFF',
+        'blush': '#EFD3CE',
+        'blush-tint': '#FFEDEA',
+        'on-blush': '#3D2C29',
+        'on-surface': '#2B2F2A',
+        'on-surface-secondary': '#5E5F5B',
+        'on-surface-muted': '#7A7D76',
+        'outline-soft': '#DDDAD0',
+        'safe': '#5E7A5A',
+        'safe-tint': '#E6EFE4',
+        'on-safe-tint': '#1D361C',
+        'check': '#C9A15B',
+        'check-tint': '#FAF1E1',
+        'on-check-tint': '#422C00',
+        'risky': '#B5655F',
+        'risky-tint': '#F9E9E7',
+        'on-risky-tint': '#581C1A',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'score': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'hindi': ['"Noto Sans Devanagari"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-hero': ['40px', { lineHeight: '44px', letterSpacing: '-1.2px', fontWeight: '300' }],
+        'display-hero-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.8px', fontWeight: '300' }],
+        'score-lg': ['44px', { lineHeight: '48px', letterSpacing: '-1px', fontWeight: '600' }],
+        'score-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.8px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'title-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'hindi-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '1.4px', fontWeight: '500' }],
+        'label-xs': ['12px', { lineHeight: '12px', letterSpacing: '1.6px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'press': '120ms',
+        'settle': '280ms',
+      },
+      transitionDelay: {
+        'press': '0ms',
+        'settle': '0ms',
+      },
+      transitionTimingFunction: {
+        'press': 'ease-out',
+        'settle': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-background text-on-surface font-body">
+  <div class="min-h-[884px] max-w-[390px] mx-auto relative pb-2xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Bar (no background, soft fade) -->
+    <header class="sticky top-0 z-20 px-lg pt-md pb-md bg-gradient-to-b from-background via-background/95 to-transparent flex items-center justify-between">
+      <div class="flex flex-col">
+        <span class="font-label text-label-xs uppercase text-on-surface-secondary" data-design-text-token="label-xs">RERA · ALL-INDIA</span>
+        <span class="font-headline font-semibold text-title-md text-deep-olive leading-none mt-xs inline-flex items-baseline" data-design-text-token="title-md">
+          Saathi<span class="inline-block w-1.5 h-1.5 rounded-full bg-primary-sage ml-0.5" aria-hidden="true"></span>
+        </span>
+      </div>
+      <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" class="inline-flex items-center px-md py-xs rounded-full bg-surface-soft text-on-surface font-label text-label-sm tracking-normal">
+        <span data-design-text-token="label-sm">EN | हिं</span>
+      </button>
+    </header>
+
+    <main class="px-lg flex flex-col gap-xl pt-sm pb-2xl">
+
+      <!-- Page Title & Segmented Control -->
+      <section class="flex flex-col gap-md">
+        <h1 class="font-headline text-headline-lg text-deep-olive" data-design-text-token="headline-lg">Documents</h1>
+
+        <!-- Soft Segmented Control -->
+        <div role="tablist" aria-label="Document categories" class="bg-surface-soft rounded-full p-xs grid grid-cols-4 gap-xs">
+          <button type="button" role="tab" aria-selected="true" class="min-w-0 py-sm px-xs rounded-full bg-surface text-deep-olive shadow-sm font-label text-label-sm tracking-normal truncate" data-design-text-token="label-sm">
+            All
+          </button>
+          <button type="button" role="tab" aria-selected="false" class="min-w-0 py-sm px-xs rounded-full text-on-surface-secondary font-label text-label-sm tracking-normal truncate" data-design-text-token="label-sm">
+            Agreements
+          </button>
+          <button type="button" role="tab" aria-selected="false" class="min-w-0 py-sm px-xs rounded-full text-on-surface-secondary font-label text-label-sm tracking-normal truncate" data-design-text-token="label-sm">
+            Plots
+          </button>
+          <button type="button" role="tab" aria-selected="false" class="min-w-0 py-sm px-xs rounded-full text-on-surface-secondary font-label text-label-sm tracking-normal truncate" data-design-text-token="label-sm">
+            Reports
+          </button>
+        </div>
+      </section>
+
+      <!-- Paper Cards List -->
+      <section class="flex flex-col gap-md">
+
+        <!-- Paper Card 1: BBA_ATS_Destinaire.pdf -->
+        <article data-component-id="card-paper" data-component-type="card" data-component-variant="elevated" class="bg-surface rounded-xl overflow-hidden shadow-[0_12px_32px_-8px_rgba(43,47,42,0.06)]">
+          <div class="h-1 w-full bg-risky"></div>
+          <div class="p-lg flex items-center justify-between gap-md">
+            <div class="flex flex-col gap-xs min-w-0">
+              <h2 class="font-title text-title-md text-deep-olive break-words" data-design-text-token="title-md">BBA_ATS_Destinaire.pdf</h2>
+              <p class="font-body text-body-sm text-on-surface-secondary tabular-nums" data-design-text-token="body-sm">14 Dec 2026 · Agreement</p>
+            </div>
+            <span data-component-id="badge-risky" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-risky-tint text-on-risky-tint font-label text-label-xs uppercase tracking-normal shrink-0">
+              <span class="w-1.5 h-1.5 rounded-full bg-risky"></span>
+              <span data-design-text-token="label-xs">3 risky clauses</span>
+            </span>
+          </div>
+        </article>
+
+        <!-- Paper Card 2: ATS Destinaire Trust Report -->
+        <article data-component-id="card-paper" data-component-type="card" data-component-variant="elevated" class="bg-surface rounded-xl overflow-hidden shadow-[0_12px_32px_-8px_rgba(43,47,42,0.06)]">
+          <div class="h-1 w-full bg-safe"></div>
+          <div class="p-lg flex items-center justify-between gap-md">
+            <div class="flex flex-col gap-xs min-w-0">
+              <h2 class="font-title text-title-md text-deep-olive" data-design-text-token="title-md">ATS Destinaire Trust Report</h2>
+              <p class="font-body text-body-sm text-on-surface-secondary tabular-nums" data-design-text-token="body-sm">12 Dec 2026 · Report</p>
+            </div>
+            <div class="flex items-center gap-xs shrink-0">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-primary-sage bg-safe-tint text-on-safe-tint font-score text-label-sm tabular-nums" data-design-text-token="label-sm">82</span>
+              <span data-component-id="badge-safe" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-safe-tint text-on-safe-tint font-label text-label-xs uppercase tracking-normal">
+                <span class="w-1.5 h-1.5 rounded-full bg-safe"></span>
+                <span data-design-text-token="label-xs">Safe</span>
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Paper Card 3: Sector 67A Plot Check -->
+        <article data-component-id="card-paper" data-component-type="card" data-component-variant="elevated" class="bg-surface rounded-xl overflow-hidden shadow-[0_12px_32px_-8px_rgba(43,47,42,0.06)]">
+          <div class="h-1 w-full bg-check"></div>
+          <div class="p-lg flex items-center justify-between gap-md">
+            <div class="flex flex-col gap-xs min-w-0">
+              <h2 class="font-title text-title-md text-deep-olive" data-design-text-token="title-md">Sector 67A Plot Check</h2>
+              <p class="font-body text-body-sm text-on-surface-secondary tabular-nums" data-design-text-token="body-sm">09 Dec 2026 · Plot</p>
+            </div>
+            <span data-component-id="badge-check" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-check-tint text-on-check-tint font-label text-label-xs uppercase tracking-normal shrink-0">
+              <span class="w-1.5 h-1.5 rounded-full bg-check"></span>
+              <span data-design-text-token="label-xs">Check</span>
+            </span>
+          </div>
+        </article>
+
+      </section>
+
+    </main>
+
+    <!-- Floating Frosted Bottom Bar (Documents Active) -->
+    <nav aria-label="Primary navigation" class="fixed bottom-4 left-lg right-lg max-w-[342px] mx-auto bg-background/85 backdrop-blur-md rounded-xl px-sm py-sm shadow-[0_12px_32px_-8px_rgba(43,47,42,0.12)] grid grid-cols-5 items-center z-30">
+      <a href="#" class="flex flex-col items-center gap-1 text-on-surface-secondary">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path>
+        </svg>
+        <span class="font-label text-label-xs tracking-normal">Home</span>
+      </a>
+      <a href="#" class="flex flex-col items-center gap-1 text-on-surface-secondary">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="20" y1="20" x2="16" y2="16"></line>
+        </svg>
+        <span class="font-label text-label-xs tracking-normal">Check</span>
+      </a>
+      <div class="flex flex-col items-center -mt-7">
+        <button type="button" aria-label="Scan" class="w-12 h-12 rounded-full bg-deep-olive text-on-deep-olive flex items-center justify-center shadow-lg">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 7V5a1 1 0 0 1 1-1h2"></path><path d="M17 4h2a1 1 0 0 1 1 1v2"></path>
+            <path d="M20 17v2a1 1 0 0 1-1 1h-2"></path><path d="M7 20H5a1 1 0 0 1-1-1v-2"></path>
+            <line x1="7" y1="12" x2="17" y2="12"></line>
+          </svg>
+        </button>
+        <span class="font-label text-label-xs tracking-normal text-deep-olive mt-1">Scan</span>
+      </div>
+      <a href="#" class="flex flex-col items-center gap-1 text-deep-olive min-w-0">
+        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+          <polyline points="14 2 14 8 20 8"></polyline>
+        </svg>
+        <span class="font-label text-label-xs tracking-normal truncate max-w-full">Documents</span>
+      </a>
+      <a href="#" class="flex flex-col items-center gap-1 text-on-surface-secondary">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="8" r="4"></circle>
+          <path d="M5 20a7 7 0 0 1 14 0"></path>
+        </svg>
+        <span class="font-label text-label-xs tracking-normal">Profile</span>
+      </a>
+    </nav>
+
+  </div>
+
+
+</body></html>

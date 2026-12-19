@@ -1,0 +1,12 @@
+{
+  "name": "RERA Saathi",
+  "description": "Check before you pay. Mobile-first UP RERA property verification, live voice assistant, agreement analyzer, and plot risk checker in Hindi and English.",
+  "requestFramePermissions": [
+    "microphone",
+    "camera",
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

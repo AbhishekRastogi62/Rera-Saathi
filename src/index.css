@@ -1,0 +1,231 @@
+@import "tailwindcss";
+
+@theme {
+  --breakpoint-desktop: 1200px;
+
+  --font-display: "Manrope", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+
+  --color-saathi-bg: #F4F3EE;
+  --color-saathi-card: #FFFFFF;
+  --color-saathi-soft: #EAE7DC;
+  --color-saathi-sage: #9AA68E;
+  --color-saathi-sage-tint: #E9F5DA;
+  --color-saathi-sage-ink: #293322;
+  --color-saathi-olive: #3E4A3D;
+  --color-saathi-olive-hover: #333E32;
+  --color-saathi-blush: #EFD3CE;
+  --color-saathi-blush-tint: #FFEDEA;
+  --color-saathi-blush-ink: #3D2C29;
+  --color-saathi-text: #2B2F2A;
+  --color-saathi-secondary: #5E5F5B;
+  --color-saathi-muted: #7A7D76;
+  --color-saathi-outline: #DDDAD0;
+
+  --color-saathi-safe: #5E7A5A;
+  --color-saathi-safe-tint: #E6EFE4;
+  --color-saathi-safe-ink: #1D361C;
+  --color-saathi-check: #C9A15B;
+  --color-saathi-check-tint: #FAF1E1;
+  --color-saathi-check-ink: #422C00;
+  --color-saathi-risky: #B5655F;
+  --color-saathi-risky-tint: #F9E9E7;
+  --color-saathi-risky-ink: #581C1A;
+}
+
+:root {
+  --font-display: "Manrope", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+  --font-body: "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+  --saathi-bg: #F4F3EE;
+  --saathi-card: #FFFFFF;
+  --saathi-soft: #EAE7DC;
+  --saathi-sage: #9AA68E;
+  --saathi-olive: #3E4A3D;
+  --saathi-blush: #EFD3CE;
+  --saathi-text: #2B2F2A;
+  --saathi-secondary: #7A7D76;
+  --saathi-safe: #5E7A5A;
+  --saathi-check: #C9A15B;
+  --saathi-risky: #B5655F;
+  --surface-glass: rgba(244, 243, 238, 0.85);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    font-size: 16px;
+    background-color: var(--saathi-bg);
+    color: var(--saathi-text);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: var(--font-body);
+    color: var(--saathi-text);
+    background-color: var(--saathi-bg);
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+
+  html[lang="hi"] body {
+    line-height: 1.625;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    color: var(--saathi-text);
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.saathi-card {
+  background-color: var(--saathi-card);
+  border-radius: 24px;
+  box-shadow: 0 12px 32px -8px rgba(43, 47, 42, 0.06);
+}
+
+.saathi-card-subtle {
+  background-color: var(--saathi-card);
+  border-radius: 24px;
+  box-shadow: 0 6px 24px -6px rgba(43, 47, 42, 0.05);
+}
+
+.saathi-label {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--saathi-secondary);
+}
+
+.saathi-container {
+  width: 100%;
+  max-width: 480px;
+  margin-inline: auto;
+}
+
+@media (min-width: 768px) {
+  .saathi-container {
+    max-width: 720px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .saathi-container {
+    max-width: 1200px;
+  }
+}
+
+.saathi-skyline-img {
+  object-fit: cover;
+  object-position: center bottom;
+  filter: saturate(0.8);
+}
+
+.saathi-container-voice {
+  width: 100%;
+  max-width: 480px;
+  margin-inline: auto;
+}
+
+@media (min-width: 768px) {
+  .saathi-container-voice {
+    max-width: 720px;
+  }
+}
+
+.frosted-glass {
+  background: linear-gradient(
+    to bottom,
+    rgba(244, 243, 238, 0.96) 0%,
+    rgba(244, 243, 238, 0.86) 72%,
+    rgba(244, 243, 238, 0) 100%
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.frosted-dock {
+  background-color: rgba(244, 243, 238, 0.88);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  box-shadow: 0 14px 36px -8px rgba(43, 47, 42, 0.12);
+}
+
+.frosted-sheet {
+  background-color: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  box-shadow: 0 -10px 36px -6px rgba(43, 47, 42, 0.12);
+}
+
+.press-tactile {
+  transition: transform 90ms cubic-bezier(0.2, 0, 0, 1), background-color 160ms ease, box-shadow 160ms ease, color 160ms ease;
+}
+
+.press-tactile:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .frosted-glass {
+    background: #F4F3EE !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  .frosted-dock {
+    background-color: #FFFFFF !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    box-shadow: 0 8px 24px rgba(43, 47, 42, 0.12);
+  }
+
+  .frosted-sheet {
+    background-color: #FFFFFF !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    box-shadow: 0 -4px 24px rgba(43, 47, 42, 0.14);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .press-tactile:active:not(:disabled) {
+    transform: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Muted architectural paper styling for Leaflet OpenStreetMap tiles on Check a Plot */
+.leaflet-tile-pane {
+  filter: grayscale(0.6) sepia(0.15) brightness(1.05) contrast(0.9);
+}
+
+.saathi-leaflet-container {
+  z-index: 1;
+  font-family: var(--font-body);
+}
+
+.saathi-leaflet-container .leaflet-control-attribution {
+  font-size: 10px;
+  background: rgba(255, 255, 255, 0.82);
+  color: #5E5F5B;
+}
+
+.saathi-wrap-anywhere {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
