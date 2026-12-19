@@ -40,15 +40,24 @@ async function startServer(): Promise<void> {
   const port = Number(process.env.PORT) || APP_CONFIG.app.port;
   const distDir = path.resolve(__dirname, 'dist');
   const hasBuiltDist = fs.existsSync(path.join(distDir, 'index.html'));
+  const isDevLifecycle =
+    process.env.npm_lifecycle_event === 'dev' || process.env.NODE_ENV === 'development';
+  const isCloudRun = Boolean(process.env.K_SERVICE || process.env.K_REVISION);
   const isProduction =
     process.env.NODE_ENV === 'production' ||
-    (process.env.npm_lifecycle_event === 'start' && hasBuiltDist);
+    isCloudRun ||
+    process.env.npm_lifecycle_event === 'start' ||
+    (hasBuiltDist && !isDevLifecycle);
 
-  logFunctionCall('startServer', { port, isProduction, hasBuiltDist });
+  logFunctionCall('startServer', { port, isProduction, isCloudRun, hasBuiltDist });
 
   const app = express();
   app.set('trust proxy', 1);
   app.use(express.json({ limit: '20mb' }));
+
+  app.get('/healthz', (_req, res) => {
+    res.status(200).json({ status: 'ok', service: APP_CONFIG.app.name });
+  });
 
   app.use('/api', createReraApiRouter());
 
@@ -60,18 +69,47 @@ async function startServer(): Promise<void> {
     });
     app.use(vite.middlewares);
   } else if (hasBuiltDist) {
-    app.use(express.static(distDir));
+    app.use(
+      express.static(distDir, {
+        index: false,
+        maxAge: '7d',
+        setHeaders: (res, filePath) => {
+          if (filePath.endsWith('.html')) {
+            res.setHeader('Cache-Control', 'no-cache');
+          }
+        },
+      })
+    );
     app.get('*', (_req, res) => {
+      res.setHeader('Cache-Control', 'no-cache');
       res.sendFile(path.join(distDir, 'index.html'));
+    });
+  } else {
+    app.get('*', (_req, res) => {
+      res.status(503).json({
+        error: 'Production bundle not built. Run "npm run build" before starting the server.',
+      });
     });
   }
 
   const httpServer = http.createServer(app);
-  attachGeminiLiveWebSocketServer(httpServer);
+  const wss = attachGeminiLiveWebSocketServer(httpServer);
+
+  const shutdown = (signal: string) => {
+    console.info(`[INFO][SERVER] Received ${signal}, shutting down gracefully...`);
+    wss.close();
+    httpServer.close(() => {
+      process.exit(0);
+    });
+    setTimeout(() => process.exit(0), 5000).unref();
+  };
+
+  process.on('SIGTERM', () => shutdown('SIGTERM'));
+  process.on('SIGINT', () => shutdown('SIGINT'));
 
   httpServer.listen(port, '0.0.0.0', () => {
     console.info(
-      `[INFO][SERVER] ${APP_CONFIG.app.name} ready on http://0.0.0.0:${port} (ws: ${APP_CONFIG.ai.live.wsPath})`
+      `[INFO][SERVER] ${APP_CONFIG.app.name} ready on http://0.0.0.0:${port} (mode: ${isProduction ? 'production' : 'development'}, ws: ${APP_CONFIG.ai.live.wsPath})`
     );
   });
 }
