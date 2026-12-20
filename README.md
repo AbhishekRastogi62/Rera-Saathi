@@ -51,35 +51,6 @@ flowchart LR
   D --> A
 ```
 
-## Run it locally
-
-You need Node.js 22.18 or newer and a [Gemini API key](https://aistudio.google.com/apikey).
-
-```bash
-git clone https://github.com/AbhishekRastogi62/Rera-Saathi.git
-cd Rera-Saathi
-npm install
-cp .env.example .env
-```
-
-Add your key to `.env` as `GEMINI_API_KEY`, then start the app:
-
-```bash
-npm run dev
-```
-
-Open http://localhost:3000.
-
-To use Vertex AI instead of a key, set `GEMINI_USE_VERTEX="true"` and `GOOGLE_CLOUD_PROJECT` in `.env`.
-
-### Check the code
-
-```bash
-npm run lint
-npm run build
-npx tsx --test "server/**/*.test.ts" "src/**/*.test.ts"
-```
-
 ## Project structure
 
 ```text
